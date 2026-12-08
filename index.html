@@ -1,1050 +1,983 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1F4E78">
-<title>ForçaPro — Aluno & Treinador</title>
-<style>
-  :root {
-    --navy: #1F4E78;
-    --navy-dark: #132F4C;
-    --blue-accent: #2F5597;
-    --green: #217346;
-    --green-light: #E2EFDA;
-    --red: #C00000;
-    --red-light: #FCE4D6;
-    --yellow-light: #FFF2CC;
-    --bg: #F1F5F9;
-    --card: #FFFFFF;
-    --text: #0F172A;
-    --muted: #64748B;
-    --border: #CBD5E1;
-  }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 86px; }
-
-  /* Tela Inicial de Escolha de Perfil (Aluno vs Administrador) */
-  .entry-screen { min-height: 100vh; background: linear-gradient(160deg, var(--navy), var(--navy-dark)); display: flex; align-items: center; justify-content: center; padding: 18px; }
-  .entry-card { background: #fff; border-radius: 18px; padding: 24px 20px; width: 100%; max-width: 420px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
-  .entry-logo { text-align: center; margin-bottom: 18px; }
-  .entry-logo h1 { margin: 0; font-size: 24px; font-weight: 900; color: var(--navy); }
-  .entry-logo p { margin: 4px 0 0 0; font-size: 13px; color: var(--muted); }
-
-  .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #E2E8F0; padding: 4px; border-radius: 12px; margin-bottom: 18px; }
-  .role-tab { border: none; background: transparent; padding: 10px; border-radius: 9px; font-weight: 800; font-size: 13px; color: #475569; cursor: pointer; }
-  .role-tab.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-
-  /* Header */
-  .header { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
-  .header.admin-mode { background: linear-gradient(135deg, #1E293B, #0F172A); }
-  .header-top { display: flex; justify-content: space-between; align-items: center; }
-  .header h1 { margin: 0; font-size: 17px; font-weight: 800; }
-  .badge { font-size: 11px; padding: 4px 10px; border-radius: 99px; font-weight: 700; background: rgba(255,255,255,0.16); color: #fff; display: flex; align-items: center; gap: 5px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
-  .dot.local { background: #FBBF24; }
-  .user-bar { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.12); padding: 8px 12px; border-radius: 10px; font-size: 13px; }
-  .btn-exit { background: #fff; color: var(--navy); border: none; border-radius: 6px; padding: 5px 10px; font-weight: 800; font-size: 11px; cursor: pointer; }
-
-  /* Bottom Navigation */
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); }
-  .nav-btn { flex: 1; border: none; background: none; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
-  .nav-btn.active { color: var(--navy); }
-  .nav-btn span.ico { font-size: 19px; }
-
-  /* Layout & Cards */
-  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
-  .view { display: none; }
-  .view.active { display: block; }
-  .card { background: var(--card); border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid #E2E8F0; }
-  .card-title { font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--navy); background: #D9E1F2; padding: 8px 12px; border-radius: 8px; margin: -15px -15px 14px -15px; letter-spacing: 0.4px; }
-
-  /* Forms */
-  .form-group { margin-bottom: 12px; }
-  label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
-  select, input[type="number"], input[type="text"], input[type="password"], input[type="url"] {
-    width: 100%; padding: 11px 12px; font-size: 15px; font-weight: 700; color: #003366;
-    background: var(--yellow-light); border: 2px solid var(--navy); border-radius: 10px; outline: none;
-  }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-
-  /* Stat Boxes */
-  .stat-box { background: var(--green-light); border: 1px solid #A9D08E; border-radius: 10px; padding: 9px; text-align: center; }
-  .stat-box.locked { background: #F1F5F9; border-color: #CBD5E1; }
-  .stat-box .lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .stat-box .val { font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 2px; }
-
-  /* Alert Order */
-  .alert-box { background: var(--red-light); border: 2px solid var(--red); border-radius: 12px; padding: 12px; color: #9C0006; font-weight: 700; font-size: 13.5px; line-height: 1.4; margin-bottom: 12px; text-align: center; }
-  .alert-box.congrats { background: var(--green-light); border-color: var(--green); color: #145A32; }
-  .alert-box.maintain { background: #EFF6FF; border-color: var(--blue-accent); color: var(--navy); }
-
-  /* Buttons */
-  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.08s; }
-  .btn:active { transform: scale(0.98); }
-  .btn-save { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(33,115,70,0.28); }
-  .btn-undo { background: #fff; color: var(--red); border: 2px solid var(--red); margin-top: 8px; padding: 10px; font-size: 13px; }
-  .btn-primary { background: var(--navy); color: #fff; }
-  .btn-share { background: #25D366; color: #fff; margin-top: 8px; }
-
-  /* Tables */
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: var(--blue-accent); color: #fff; padding: 8px 5px; font-size: 11px; text-align: center; }
-  td { padding: 8px 5px; border-bottom: 1px solid #E2E8F0; text-align: center; }
-  tr.hl-1 { background: #E2EFDA; font-weight: 800; }
-  tr.hl-6 { background: #FCE4D6; font-weight: 800; }
-  tr.hl-10 { background: #FFF2CC; font-weight: 800; }
-
-  .btn-del-row { background: var(--red); color: #fff; border: none; border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-
-  .toast { position: fixed; top: 75px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s; box-shadow: 0 4px 12px rgba(0,0,0,0.25); white-space: nowrap; }
-  .toast.show { opacity: 1; }
-  .disclaimer { font-size: 11px; color: var(--muted); text-align: center; padding: 10px 14px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProTrain Performance — Plataforma Integrada</title>
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    canvas { image-rendering: pixelated; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
-<div id="toast" class="toast"></div>
-
-<!-- ====================================================================== -->
-<!-- TELA 0: PORTAL DE ENTRADA (SEPARA ALUNO ISOLADO vs. ADMINISTRADOR)     -->
-<!-- ====================================================================== -->
-<div id="entryScreen" class="entry-screen">
-  <div class="entry-card">
-    <div class="entry-logo">
-      <h1>ForçaPro</h1>
-      <p>Controle de Cargas, 1RM & Evolução</p>
-    </div>
-
-    <div class="role-tabs">
-      <button class="role-tab active" id="tabRoleStudent" onclick="selectEntryRole('student')">👤 Sou Aluno</button>
-      <button class="role-tab" id="tabRoleAdmin" onclick="selectEntryRole('admin')">🛡️ Sou Treinador</button>
-    </div>
-
-    <!-- Formulário do Aluno -->
-    <div id="formStudentEntry">
-      <div class="form-group">
-        <label>Seu Nome Completo (para registrar seus treinos):</label>
-        <input type="text" id="entryStudentName" placeholder="Ex: Maria Silva">
+  <!-- Modal Gatilho Automático WhatsApp -->
+  <div id="waModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl max-w-md w-full p-5 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-400 bg-blue-500/15 px-2.5 py-1 rounded-full">
+          ⚡ Notificação Automática WhatsApp
+        </span>
+        <button onclick="closeWaModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
-      <button class="btn btn-primary" onclick="enterAsStudent()">Acessar Meu Treino</button>
-      <p style="font-size:11.5px; color:#64748B; text-align:center; margin:12px 0 0 0;">
-        Ambiente privado: você visualiza exclusivamente os seus próprios treinos e evoluções.
-      </p>
-    </div>
-
-    <!-- Formulário do Administrador (Treinador) -->
-    <div id="formAdminEntry" style="display:none;">
-      <div class="form-group">
-        <label>Senha do Administrador / Treinador:</label>
-        <input type="password" id="entryAdminPass" placeholder="Digite sua senha (padrão: 1234)">
+      <h3 id="waTitle" class="font-bold text-base text-white mb-1">Mensagem Pronta</h3>
+      <p id="waSubtitle" class="text-xs text-slate-400 mb-3">Disparo preparado com os dados atualizados.</p>
+      <textarea id="waMsg" rows="4" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-blue-500 mb-4"></textarea>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeWaModal()" class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Fechar</button>
+        <a id="waLink" href="#" target="_blank" onclick="closeWaModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-500">
+          Enviar no WhatsApp ↗
+        </a>
       </div>
-      <button class="btn btn-save" onclick="enterAsAdmin()">Entrar no Painel do Treinador</button>
-      <p style="font-size:11.5px; color:#64748B; text-align:center; margin:12px 0 0 0;">
-        Acesso completo: visualize e filtre o histórico de evolução de todos os seus alunos.
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- ====================================================================== -->
-<!-- APP PRINCIPAL (EXIBIDO APÓS LOGIN COMO ALUNO OU ADMINISTRADOR)         -->
-<!-- ====================================================================== -->
-<div id="mainApp" style="display:none;">
-
-  <!-- CABEÇALHO -->
-  <div class="header" id="appHeader">
-    <div class="header-top">
-      <h1 id="headerTitle">ForçaPro • Área do Aluno</h1>
-      <div class="badge" onclick="manualSync()">
-        <span id="syncDot" class="dot local"></span>
-        <span id="syncText">Local</span>
-      </div>
-    </div>
-    <div class="user-bar">
-      <span id="headerUserLabel">Aluno: <strong>---</strong></span>
-      <button class="btn-exit" onclick="logout()">Sair / Trocar Perfil</button>
     </div>
   </div>
 
-  <div class="container">
-
-    <!-- ================================================================== -->
-    <!-- VISÃO EXCLUSIVA DO ALUNO (NÃO VÊ OUTROS ALUNOS)                    -->
-    <!-- ================================================================== -->
-    <div id="studentViews" style="display:none;">
-
-      <!-- ABA ALUNO 1: CALCULADORA & REGISTRO -->
-      <div id="view-st-calc" class="view active">
-        <div class="card">
-          <div class="card-title">1. Meu Treino Atual & 1RM Meta</div>
-          <div class="form-group">
-            <label>Exercício Selecionado:</label>
-            <select id="exSelect" onchange="onExerciseChange()"></select>
-          </div>
-
-          <div class="row-2" style="margin-bottom:10px;">
-            <div class="stat-box locked">
-              <div class="lbl">Grupo Muscular</div>
-              <div class="val" id="muscleGroupDisplay" style="font-size:13px;">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Meu 1RM Meta (Travado)</div>
-              <div class="val" id="rmMetaDisplay">50.0 kg</div>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Carga Utilizada (kg):</label>
-              <input type="number" id="loadInput" value="30" step="0.5" min="1" oninput="recalc()">
-            </div>
-            <div class="form-group">
-              <label>Repetições Realizadas:</label>
-              <input type="number" id="repsInput" value="10" step="1" min="1" max="30" oninput="recalc()">
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Descanso entre Séries:</label>
-              <select id="restSelect" onchange="recalc()">
-                <option value="1.25">1 minuto (3-4 séries)</option>
-                <option value="1.10">2 minutos (3-4 séries)</option>
-                <option value="1.00">3+ minutos (falha real)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Placas do Aparelho (kg):</label>
-              <input type="number" id="incInput" value="5" step="0.5" min="0.5" oninput="recalc()">
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="stat-box locked">
-              <div class="lbl">1RM Estimado Hoje</div>
-              <div class="val" id="rmEstToday">40.0 kg</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Alvo 6 Reps (85% Meta)</div>
-              <div class="val" id="target6Display">42.5 kg</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">2. Ordem de Progressão & Salvar</div>
-          <div id="orderAlertBox" class="alert-box">Calculando...</div>
-
-          <button class="btn btn-save" onclick="saveWorkout()">
-            <span>💾</span> SALVAR MINHA EVOLUÇÃO
-          </button>
-          <button class="btn btn-undo" onclick="deleteLastMyRecord()">
-            <span>🗑️</span> EXCLUIR MEU ÚLTIMO SALVAMENTO
-          </button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">3. Tabela 1RM até 10 Repetições (Meta Travada)</div>
-          <table>
-            <thead>
-              <tr>
-                <th>Reps</th>
-                <th>% 1RM</th>
-                <th>Zona</th>
-                <th>Exato</th>
-                <th>Prático</th>
-              </tr>
-            </thead>
-            <tbody id="rmTableBody"></tbody>
-          </table>
-        </div>
+  <!-- Modal Solicitar Revisão de Treino (Aluno) -->
+  <div id="reviewModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-blue-500/40 rounded-2xl max-w-md w-full p-5 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-white">Solicitar Revisão do Treino</h3>
+        <button onclick="closeReviewModal()" class="text-slate-400 hover:text-white text-sm">✕</button>
       </div>
-
-      <!-- ABA ALUNO 2: MINHA EVOLUÇÃO (ISOLADA POR ALUNO) -->
-      <div id="view-st-evo" class="view">
-        <div class="card">
-          <div class="card-title">Minha Evolução por Exercício</div>
-          <div class="form-group">
-            <label>Escolher Exercício:</label>
-            <select id="evoExSelect" onchange="renderStudentEvolution()"></select>
-          </div>
-
-          <div class="row-3" style="margin-bottom:10px;">
-            <div class="stat-box locked">
-              <div class="lbl">1ª Carga</div>
-              <div class="val" id="kpiFirst">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Última Carga</div>
-              <div class="val" id="kpiLast">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Ganho Total</div>
-              <div class="val" id="kpiGain">-</div>
-            </div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Data</th>
-                <th>Carga</th>
-                <th>Reps</th>
-                <th>Evolução</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="evoTableBody"></tbody>
-          </table>
-        </div>
+      <p class="text-xs text-slate-400 mb-3">Seu professor responsável receberá no WhatsApp e o Administrador será notificado no painel.</p>
+      <label class="block text-xs text-slate-300 mb-1">Motivo principal</label>
+      <select id="revReason" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white mb-3">
+        <option value="Desconforto ou dor articular">Desconforto ou dor articular</option>
+        <option value="Aparelho indisponível na academia">Aparelho indisponível na academia</option>
+        <option value="Dificuldade na execução técnica">Dificuldade na execução técnica</option>
+        <option value="Volume ou intensidade excessiva">Volume ou intensidade excessiva</option>
+      </select>
+      <label class="block text-xs text-slate-300 mb-1">Detalhes / Exercício</label>
+      <textarea id="revNotes" rows="3" placeholder="Ex: Senti incômodo no ombro durante o Supino..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white mb-4"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeReviewModal()" class="px-3 py-2 rounded-xl text-xs bg-slate-800 text-slate-300">Cancelar</button>
+        <button onclick="submitReviewRequest()" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-500">Enviar Solicitação</button>
       </div>
-
-    </div>
-
-    <!-- ================================================================== -->
-    <!-- VISÃO EXCLUSIVA DO ADMINISTRADOR / TREINADOR                       -->
-    <!-- ================================================================== -->
-    <div id="adminViews" style="display:none;">
-
-      <!-- ABA ADMIN 1: DESEMPENHO DOS ALUNOS -->
-      <div id="view-adm-students" class="view active">
-        <div class="card">
-          <div class="card-title">Painel do Treinador • Desempenho dos Alunos</div>
-          <button class="btn btn-primary" style="margin-bottom:12px; padding:11px;" onclick="syncAdminData()">
-            🔄 Sincronizar Treinos dos Alunos Agora
-          </button>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Escolher Aluno:</label>
-              <select id="admStudentSelect" onchange="renderAdminDashboard()"></select>
-            </div>
-            <div class="form-group">
-              <label>Filtrar Exercício:</label>
-              <select id="admExSelect" onchange="renderAdminDashboard()"></select>
-            </div>
-          </div>
-
-          <div class="row-3" style="margin-bottom:10px;">
-            <div class="stat-box locked">
-              <div class="lbl">Carga Inicial</div>
-              <div class="val" id="admKpiFirst">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Última Carga</div>
-              <div class="val" id="admKpiLast">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Evolução Total</div>
-              <div class="val" id="admKpiGain">-</div>
-            </div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Data</th>
-                <th>Carga</th>
-                <th>Reps</th>
-                <th>1RM Meta</th>
-                <th>Evolução</th>
-                <th>Ação</th>
-              </tr>
-            </thead>
-            <tbody id="admTableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Resumo Geral do Aluno Selecionado (Todos os Exercícios)</div>
-          <table>
-            <thead>
-              <tr>
-                <th>Exercício</th>
-                <th>Início</th>
-                <th>Atual</th>
-                <th>Ganho</th>
-                <th>Sessões</th>
-              </tr>
-            </thead>
-            <tbody id="admSummaryBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- ABA ADMIN 2: CONFIGURAÇÕES & COMPARTILHAR LINK COM ALUNOS -->
-      <div id="view-adm-config" class="view">
-        <div class="card">
-          <div class="card-title">1. Conectar Planilha na Nuvem (Google Sheets)</div>
-          <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
-            Cole abaixo a <strong>URL do App da Web</strong> gerada no Google Apps Script. Todos os treinos salvos pelos alunos serão enviados para cá e ficarão visíveis no seu painel.
-          </p>
-          <div class="form-group">
-            <label>URL da API Google Apps Script:</label>
-            <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-          </div>
-          <div class="form-group">
-            <label>Senha de Administrador (deve ser igual à do Script):</label>
-            <input type="text" id="adminPassInput" value="1234">
-          </div>
-          <button class="btn btn-save" onclick="saveAdminSettings()">💾 Salvar & Conectar Nuvem</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">2. Enviar Aplicativo para os Alunos</div>
-          <p style="font-size:12.5px; color:#475569; margin-top:0; line-height:1.45;">
-            O link gerado abaixo abre o aplicativo já conectado à sua planilha e <strong>direto na tela do Aluno</strong> (sem exibir a aba de treinador nem dados de outros alunos).
-          </p>
-          <button class="btn btn-share" onclick="shareStudentLinkWhatsApp()">📲 Enviar Link do Aluno pelo WhatsApp</button>
-          <button class="btn btn-primary" style="margin-top:8px;" onclick="exportAdminCSV()">📥 Exportar Todos os Alunos (Excel CSV)</button>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="disclaimer">
-      Esta ferramenta tem fins informativos e de acompanhamento físico. Consulte sempre um profissional de Educação Física ou médico.
     </div>
   </div>
 
-  <!-- BARRA INFERIOR DINÂMICA (MUDA CONFORME O PERFIL LOGADO) -->
-  <div class="bottom-nav" id="studentNav" style="display:none;">
-    <button class="nav-btn active" id="nav-st-calc" onclick="switchStudentTab('st-calc')">
-      <span class="ico">🏋️</span><span>Meu Treino</span>
-    </button>
-    <button class="nav-btn" id="nav-st-evo" onclick="switchStudentTab('st-evo')">
-      <span class="ico">📈</span><span>Minha Evolução</span>
-    </button>
-  </div>
+  <!-- Container Principal -->
+  <div id="root" class="flex-1 flex flex-col"></div>
 
-  <div class="bottom-nav" id="adminNav" style="display:none;">
-    <button class="nav-btn active" id="nav-adm-students" onclick="switchAdminTab('adm-students')">
-      <span class="ico">👥</span><span>Desempenho Alunos</span>
-    </button>
-    <button class="nav-btn" id="nav-adm-config" onclick="switchAdminTab('adm-config')">
-      <span class="ico">⚙️</span><span>Configurar & Enviar</span>
-    </button>
-  </div>
+  <script>
+    const DAYS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
-</div>
-
-<script>
-const EXERCISES = [
-  { name: "Cadeira Adutora", group: "Adutores" },
-  { name: "Cadeira Abdutora", group: "Glúteo Médio" },
-  { name: "Cadeira Extensora", group: "Quadríceps" },
-  { name: "Mesa Flexora", group: "Isquiotibiais" },
-  { name: "Cadeira Flexora", group: "Isquiotibiais" },
-  { name: "Agachamento Livre", group: "Quadríceps / Glúteos" },
-  { name: "Agachamento Smith", group: "Quadríceps / Glúteos" },
-  { name: "Agachamento Búlgaro", group: "Quadríceps / Glúteos" },
-  { name: "Leg Press 45", group: "Quadríceps / Glúteos" },
-  { name: "Hack Machine", group: "Quadríceps / Glúteos" },
-  { name: "Elevação Pélvica", group: "Glúteo Máximo" },
-  { name: "Stiff com Barra", group: "Isquiotibiais" },
-  { name: "Panturrilha em Pé", group: "Panturrilhas" },
-  { name: "Supino Reto Barra", group: "Peitoral" },
-  { name: "Supino Inclinado Halteres", group: "Peitoral Superior" },
-  { name: "Crucifixo Máquina", group: "Peitoral" },
-  { name: "Puxada Frontal", group: "Dorsais" },
-  { name: "Remada Curvada", group: "Costas / Dorsais" },
-  { name: "Remada Baixa", group: "Costas / Dorsais" },
-  { name: "Desenvolvimento Halteres", group: "Ombros" },
-  { name: "Elevação Lateral", group: "Ombros" },
-  { name: "Rosca Direta Barra", group: "Bíceps" },
-  { name: "Rosca Alternada", group: "Bíceps" },
-  { name: "Tríceps Pulley", group: "Tríceps" },
-  { name: "Tríceps Testa", group: "Tríceps" }
-];
-
-const ZONES = [
-  { reps: 1, pct: 1.00, label: "1RM META" },
-  { reps: 2, pct: 0.95, label: "Força Máxima" },
-  { reps: 3, pct: 0.93, label: "Força Pura" },
-  { reps: 4, pct: 0.90, label: "Força Pura" },
-  { reps: 5, pct: 0.87, label: "Força" },
-  { reps: 6, pct: 0.85, label: "Alvo Retorno (6 reps)" },
-  { reps: 7, pct: 0.83, label: "Força / Hipertrofia" },
-  { reps: 8, pct: 0.80, label: "Hipertrofia" },
-  { reps: 9, pct: 0.77, label: "Hipertrofia" },
-  { reps: 10, pct: 0.75, label: "Gatilho Aumento (10)" }
-];
-
-let currentRole = null; // 'student' ou 'admin'
-let activeStudent = localStorage.getItem("forcapro_student") || "";
-let cloudUrl = localStorage.getItem("forcapro_cloud_url") || "";
-let adminPass = localStorage.getItem("forcapro_admin_pass") || "1234";
-let lockedMetas = JSON.parse(localStorage.getItem("forcapro_metas") || "{}");
-
-// Bancos separados no armazenamento local para garantir isolamento total
-let myStudentRecords = JSON.parse(localStorage.getItem("forcapro_my_records") || "[]");
-let allAdminRecords = JSON.parse(localStorage.getItem("forcapro_admin_records") || "[]");
-
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2600);
+    const INITIAL_STATE = {
+      screen: 'login', // 'login' | 'register' | 'app'
+      currentUser: null, // { role: 'admin'|'coach'|'student', id: '...' }
+      activeTab: 'overview',
+      selectedDay: 'Terça',
+      selectedStudentId: 'st_1',
+      selectedCoachId: 'coach_1',
+      taxRatePercent: 6,
+      plans: {
+        '1x': { name: 'Presencial 1x Semana', type: 'presencial', freq: 1, price: 240, desc: '1 sessão presencial/semana + app completo' },
+        '2x': { name: 'Presencial 2x Semana', type: 'presencial', freq: 2, price: 400, desc: '2 sessões presenciais/semana + ajustes' },
+        '3x': { name: 'Presencial 3x Semana', type: 'presencial', freq: 3, price: 540, desc: '3 sessões presenciais/semana + VIP' },
+        'all': { name: 'Presencial Todos os Dias', type: 'presencial', freq: 6, price: 820, desc: 'Acompanhamento presencial ilimitado' },
+        'online_m': { name: 'Consultoria Online Mensal', type: 'online', freq: 0, price: 180, desc: 'Planilha individualizada + análise de vídeo' },
+        'online_t': { name: 'Consultoria Online Trimestral', type: 'online', freq: 0, price: 480, desc: 'Periodização de 12 semanas + suporte direto' }
+      },
+      coaches: [
+        {
+          id: 'admin_1',
+          name: 'Dr. Marcos Almeida (Admin)',
+          email: 'admin@protrain.com',
+          whatsapp: '5511999990000',
+          isAdmin: true,
+          active: true,
+          refCode: 'marcos-admin',
+          permissions: { globalStudents: true, editWorkouts: true, manageAgenda: true, approveUsers: true, grantFree: true, viewFinance: true }
+        },
+        {
+          id: 'coach_1',
+          name: 'Prof. Lucas Ferreira',
+          email: 'lucas@protrain.com',
+          whatsapp: '5511988881111',
+          isAdmin: false,
+          active: true,
+          refCode: 'lucas-ferreira',
+          permissions: { globalStudents: false, editWorkouts: true, manageAgenda: true, approveUsers: false, grantFree: false, viewFinance: false }
+        }
+      ],
+      students: [
+        {
+          id: 'st_1',
+          name: 'Carlos Silva',
+          email: 'carlos@gmail.com',
+          whatsapp: '5511977771111',
+          coachId: 'coach_1',
+          referredByCoachId: 'coach_1',
+          approvalStatus: 'approved', // 'pending' | 'approved'
+          hasSelectedPlan: true,
+          planKey: '3x',
+          customConsultPrice: 200,
+          feeExempt: false,
+          clawbackAmount: 0,
+          paymentConfirmed: true,
+          active: true,
+          freeAccessDaysLeft: 0, // >0 = acesso livre temporário, -1 = vitalício, 0 = plano normal
+          distanceKm: 1.8,
+          streak: 14,
+          avgDuration: '52 min',
+          goal: 'Hipertrofia e Força',
+          assessment: { weight: 81.5, fat: 13.2, lean: 70.7, notes: 'Ótima progressão de força nos compostos.' },
+          schedule: {
+            'Segunda': { title: 'Peito e Tríceps', type: 'Presencial', time: '07:00', done: true },
+            'Terça': { title: 'Costas e Bíceps', type: 'Presencial', time: '07:00', done: false },
+            'Quarta': { title: 'Mobilidade Torácica & Core', type: 'Descanso Ativo', time: '08:00', done: false },
+            'Quinta': { title: 'Pernas Completo', type: 'Presencial', time: '07:00', done: false },
+            'Sexta': { title: 'Ombros & Braços', type: 'Online', time: '18:00', done: false },
+            'Sábado': { title: 'Recuperação Total', type: 'Descanso Total', time: '00:00', done: false }
+          },
+          workouts: {
+            'Terça': [
+              {
+                id: 'ex_1',
+                name: 'Puxada Frontal Aberta',
+                restPrescribed: 120,
+                base10RM: 65,
+                manualWeight: null,
+                cadence: '3-0-1-1',
+                note: 'Depressão escapular antes de puxar.',
+                history: [
+                  { session: 'Sessão 1', date: '24/11', weight: 60, reps: 10, rest: 120 },
+                  { session: 'Sessão 2', date: '01/12', weight: 65, reps: 9, rest: 115 }
+                ],
+                logs: [
+                  { set: 1, prevW: 65, prevR: 9, weight: 65, reps: 10, restReal: 120, done: false },
+                  { set: 2, prevW: 65, prevR: 9, weight: 65, reps: 10, restReal: 120, done: false },
+                  { set: 3, prevW: 65, prevR: 8, weight: 65, reps: 9, restReal: 120, done: false }
+                ]
+              },
+              {
+                id: 'ex_2',
+                name: 'Remada Curvada Barra',
+                restPrescribed: 120,
+                base10RM: 70,
+                manualWeight: null,
+                cadence: '2-1-1-0',
+                note: 'Tronco estável a 45 graus.',
+                history: [
+                  { session: 'Sessão 1', date: '24/11', weight: 66, reps: 10, rest: 120 },
+                  { session: 'Sessão 2', date: '01/12', weight: 70, reps: 10, rest: 120 }
+                ],
+                logs: [
+                  { set: 1, prevW: 70, prevR: 10, weight: 70, reps: 10, restReal: 120, done: false },
+                  { set: 2, prevW: 70, prevR: 10, weight: 70, reps: 10, restReal: 120, done: false }
+                ]
+              }
+            ],
+            'Quarta': [
+              {
+                id: 'ex_mob1',
+                name: 'Mobilidade Torácica + Prancha Abdominal',
+                restPrescribed: 45,
+                base10RM: 0,
+                manualWeight: 0,
+                cadence: 'Controlado',
+                note: '3 séries de 40s prancha + 10 rotações torácicas.',
+                history: [],
+Use o código com cuidado.
+logs: [{ set: 1, prevW: 0, prevR: 10, weight: 0, reps: 10, restReal: 45, done: false }]
 }
-
-function init() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("api")) {
-    cloudUrl = params.get("api");
-    localStorage.setItem("forcapro_cloud_url", cloudUrl);
-  }
-
-  document.getElementById("cloudUrlInput").value = cloudUrl;
-  document.getElementById("adminPassInput").value = adminPass;
-  document.getElementById("entryStudentName").value = activeStudent;
-
-  // Popula listas suspensas de exercícios
-  ["exSelect", "evoExSelect", "admExSelect"].forEach(id => {
-    const sel = document.getElementById(id);
-    sel.innerHTML = "";
-    EXERCISES.forEach(ex => {
-      const opt = document.createElement("option");
-      opt.value = ex.name;
-      opt.textContent = ex.name;
-      sel.appendChild(opt);
-    });
-  });
-
-  // Se o link veio marcado como modo aluno (?mode=student), trava a entrada diretamente como Aluno
-  if (params.get("mode") === "student") {
-    document.getElementById("tabRoleAdmin").style.display = "none";
-    document.querySelector(".role-tabs").style.gridTemplateColumns = "1fr";
-  }
-
-  updateSyncBadge();
+]
 }
-
-function selectEntryRole(role) {
-  document.getElementById("tabRoleStudent").classList.toggle("active", role === "student");
-  document.getElementById("tabRoleAdmin").classList.toggle("active", role === "admin");
-  document.getElementById("formStudentEntry").style.display = role === "student" ? "block" : "none";
-  document.getElementById("formAdminEntry").style.display = role === "admin" ? "block" : "none";
+},
+{
+id: 'st_2',
+name: 'Ana Beatriz (Consultoria)',
+email: 'ana@gmail.com',
+whatsapp: '5511966662222',
+coachId: 'coach_1',
+referredByCoachId: 'coach_1',
+approvalStatus: 'approved',
+hasSelectedPlan: true,
+planKey: 'online_m',
+customConsultPrice: 220,
+feeExempt: false,
+clawbackAmount: 0,
+paymentConfirmed: true,
+active: true,
+freeAccessDaysLeft: 12,
+distanceKm: 2.4,
+streak: 9,
+avgDuration: '45 min',
+goal: 'Definição e Glúteos',
+assessment: { weight: 59.8, fat: 18.5, lean: 48.7, notes: 'Responde bem a treinos metabólicos.' },
+schedule: {
+'Segunda': { title: 'Inferiores A', type: 'Online', time: '18:00', done: true },
+'Terça': { title: 'Superiores + Core', type: 'Online', time: '18:00', done: false },
+'Quarta': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false },
+'Quinta': { title: 'Inferiores B', type: 'Online', time: '18:00', done: false },
+'Sexta': { title: 'Cardio & Mobilidade', type: 'Descanso Ativo', time: '18:00', done: false },
+'Sábado': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false }
+},
+workouts: {
+'Terça': [
+{
+id: 'ex_a1',
+name: 'Desenvolvimento Halteres',
+restPrescribed: 90,
+base10RM: 14,
+manualWeight: null,
+cadence: '3-0-1-0',
+note: 'Não hiperestender a lombar.',
+history: [{ session: 'Sessão 1', date: '02/12', weight: 12, reps: 10, rest: 90 }],
+logs: [{ set: 1, prevW: 12, prevR: 10, weight: 14, reps: 10, restReal: 90, done: false }]
 }
-
-function enterAsStudent() {
-  const name = document.getElementById("entryStudentName").value.trim();
-  if (!name) { alert("Por favor, digite seu nome completo."); return; }
-
-  currentRole = "student";
-  activeStudent = name;
-  localStorage.setItem("forcapro_student", activeStudent);
-
-  // Filtra apenas registros locais deste aluno específico
-  myStudentRecords = myStudentRecords.filter(r => r.aluno.trim().toLowerCase() === activeStudent.toLowerCase());
-  localStorage.setItem("forcapro_my_records", JSON.stringify(myStudentRecords));
-
-  document.getElementById("entryScreen").style.display = "none";
-  document.getElementById("mainApp").style.display = "block";
-  document.getElementById("appHeader").classList.remove("admin-mode");
-  document.getElementById("headerTitle").textContent = "ForçaPro • Área do Aluno";
-  document.getElementById("headerUserLabel").innerHTML = `Aluno: <strong>${activeStudent}</strong>`;
-
-  document.getElementById("studentViews").style.display = "block";
-  document.getElementById("studentNav").style.display = "flex";
-  document.getElementById("adminViews").style.display = "none";
-  document.getElementById("adminNav").style.display = "none";
-
-  onExerciseChange();
-  if (cloudUrl) syncStudentData(true);
+]
 }
-
-function enterAsAdmin() {
-  const typedPass = document.getElementById("entryAdminPass").value.trim();
-  if (!typedPass) { alert("Digite a senha do Administrador."); return; }
-  if (typedPass !== adminPass) {
-    alert("Senha de Administrador incorreta!");
-    return;
-  }
-
-  currentRole = "admin";
-  document.getElementById("entryScreen").style.display = "none";
-  document.getElementById("mainApp").style.display = "block";
-  document.getElementById("appHeader").classList.add("admin-mode");
-  document.getElementById("headerTitle").textContent = "ForçaPro • Administrador";
-  document.getElementById("headerUserLabel").innerHTML = `Perfil: <strong>Treinador / Admin</strong>`;
-
-  document.getElementById("studentViews").style.display = "none";
-  document.getElementById("studentNav").style.display = "none";
-  document.getElementById("adminViews").style.display = "block";
-  document.getElementById("adminNav").style.display = "flex";
-
-  // Mescla registros locais caso esteja testando no mesmo aparelho
-  if (myStudentRecords.length > 0 && allAdminRecords.length === 0) {
-    allAdminRecords = [...myStudentRecords];
-  }
-
-  renderAdminDashboard();
-  if (cloudUrl) syncAdminData(true);
+},
+{
+id: 'st_3',
+name: 'Pedro Henrique (Pendente)',
+email: 'pedro@gmail.com',
+whatsapp: '5511955553333',
+coachId: 'admin_1',
+referredByCoachId: null,
+approvalStatus: 'pending',
+hasSelectedPlan: false,
+planKey: '2x',
+customConsultPrice: 180,
+feeExempt: false,
+clawbackAmount: 0,
+paymentConfirmed: false,
+active: false,
+freeAccessDaysLeft: 0,
+distanceKm: 5.8,
+streak: 0,
+avgDuration: '0 min',
+goal: 'Emagrecimento',
+assessment: { weight: 94.0, fat: 25.0, lean: 70.5, notes: 'Aguardando aprovação.' },
+schedule: {
+'Segunda': { title: 'Adaptação A', type: 'Online', time: '18:00', done: false },
+'Terça': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false },
+'Quarta': { title: 'Adaptação B', type: 'Online', time: '18:00', done: false },
+'Quinta': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false },
+'Sexta': { title: 'Adaptação C', type: 'Online', time: '18:00', done: false },
+'Sábado': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false }
+},
+workouts: {}
 }
-
+],
+reviewRequests: [
+{
+id: 'rev_1',
+studentId: 'st_1',
+studentName: 'Carlos Silva',
+coachId: 'coach_1',
+day: 'Terça',
+reason: 'Aparelho indisponível na academia',
+notes: 'Puxador frontal costuma lotar às 18h.',
+status: 'open',
+createdAt: 'Hoje, 14:20'
+}
+]
+};
+let state = JSON.parse(localStorage.getItem('protrain_blue_v1')) || INITIAL_STATE;
+let restTimerInterval = null;
+let restSecondsLeft = 0;
+let gameActive = false;
+function save() {
+localStorage.setItem('protrain_blue_v1', JSON.stringify(state));
+}
+function openWaModal(phone, title, subtitle, msg) {
+document.getElementById('waTitle').innerText = title;
+document.getElementById('waSubtitle').innerText = subtitle;
+const box = document.getElementById('waMsg');
+box.value = msg;
+const sync = () => {
+document.getElementById('waLink').href = https://wa.me{phone}?text=${encodeURIComponent(box.value)};
+};
+box.oninput = sync;
+sync();
+document.getElementById('waModal').classList.remove('hidden');
+}
+function closeWaModal() {
+document.getElementById('waModal').classList.add('hidden');
+}
+// ================= CÁLCULOS TÉCNICOS E FINANCEIROS =================
+function get1RMAndNext(ex) {
+if (!ex.base10RM) return { rm1: 0, nextW: 0, hit10: true, restWarning: false };
+const rm1 = Math.round(ex.base10RM * (1 + 10 / 30));
+const last = ex.logs[ex.logs.length - 1] || { reps: 10, weight: ex.base10RM, restReal: ex.restPrescribed };
+const hit10 = last.reps >= 10;
+const noEvolution = last.weight <= ex.base10RM && last.reps < 10;
+const restedLess = last.restReal < ex.restPrescribed;
+const restWarning = noEvolution && restedLess;
+const autoNext = hit10 ? ex.base10RM + 2 : ex.base10RM;
+const nextW = ex.manualWeight !== null ? ex.manualWeight : autoNext;
+return { rm1, nextW, hit10, restWarning, isManual: ex.manualWeight !== null };
+}
+function calcConsultSplit(st) {
+const gross = st.customConsultPrice || state.plans[st.planKey].price;
+const fixedFee = st.feeExempt ? 0 : 20;
+const varFee = st.feeExempt ? 0 : gross * 0.20;
+const tax = st.feeExempt ? 0 : gross * (state.taxRatePercent / 100);
+const net = Math.max(0, gross - fixedFee - varFee - tax - (st.clawbackAmount || 0));
+return { gross, fixedFee, varFee, tax, net };
+}
+// ================= AUTENTICAÇÃO & CADASTRO =================
+function loginAs(role, id) {
+if (role === 'coach') {
+const c = state.coaches.find(x => x.id === id);
+if (!c.active) {
+alert('Acesso suspenso pelo Treinador Administrador.');
+return;
+}
+state.currentUser = { role: c.isAdmin ? 'admin' : 'coach', id: c.id };
+state.activeTab = 'agenda';
+} else {
+const s = state.students.find(x => x.id === id);
+if (s.approvalStatus === 'pending') {
+alert('Seu cadastro está aguardando aprovação do Treinador Administrador.');
+return;
+}
+state.currentUser = { role: 'student', id: s.id };
+state.activeTab = (!s.hasSelectedPlan && s.freeAccessDaysLeft === 0) ? 'plans' : 'overview';
+}
+save();
+render();
+}
+function registerNewStudent(e) {
+e.preventDefault();
+const name = document.getElementById('regName').value.trim();
+const email = document.getElementById('regEmail').value.trim();
+const whatsapp = document.getElementById('regWa').value.replace(/\D/g, '');
+const refCode = document.getElementById('regRef').value.trim();
+if (!name || !email) return;
+const refCoach = state.coaches.find(c => c.refCode === refCode);
+const newSt = {
+id: 'st_' + Date.now(),
+name,
+email,
+whatsapp: whatsapp || '5511999999999',
+coachId: refCoach ? refCoach.id : 'admin_1',
+referredByCoachId: refCoach ? refCoach.id : null,
+approvalStatus: 'pending',
+hasSelectedPlan: false,
+planKey: 'online_m',
+customConsultPrice: 180,
+feeExempt: false,
+clawbackAmount: 0,
+paymentConfirmed: false,
+active: false,
+freeAccessDaysLeft: 0,
+distanceKm: 2.5,
+streak: 0,
+avgDuration: '0 min',
+goal: 'Condicionamento Geral',
+assessment: { weight: 75, fat: 18, lean: 61.5, notes: 'Novo cadastro.' },
+schedule: {
+'Segunda': { title: 'Treino A', type: 'Online', time: '18:00', done: false },
+'Terça': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false },
+'Quarta': { title: 'Treino B', type: 'Online', time: '18:00', done: false },
+'Quinta': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false },
+'Sexta': { title: 'Treino C', type: 'Online', time: '18:00', done: false },
+'Sábado': { title: 'Descanso Total', type: 'Descanso Total', time: '00:00', done: false }
+},
+workouts: {}
+};
+state.students.push(newSt);
+state.screen = 'login';
+save();
+alert('Cadastro enviado! Aguarde o Treinador Administrador aprovar seu acesso.');
+render();
+}
 function logout() {
-  currentRole = null;
-  document.getElementById("mainApp").style.display = "none";
-  document.getElementById("entryScreen").style.display = "flex";
-  document.getElementById("entryAdminPass").value = "";
+stopRestTimer();
+state.currentUser = null;
+state.screen = 'login';
+save();
+render();
+}
+// ================= CRONÔMETRO & MINI-GAME DE OBSTÁCULOS =================
+function startRestTimer(seconds) {
+stopRestTimer();
+restSecondsLeft = seconds;
+restTimerInterval = setInterval(() => {
+restSecondsLeft--;
+const el = document.getElementById('restCountdown');
+if (el) el.innerText = restSecondsLeft + 's';
+if (restSecondsLeft <= 0) {
+stopRestTimer();
+alert('⏰ Tempo de descanso finalizado! Hora da próxima série.');
+render();
+}
+}, 1000);
+}
+function stopRestTimer() {
+if (restTimerInterval) clearInterval(restTimerInterval);
+restTimerInterval = null;
+gameActive = false;
+}
+function toggleRestGame() {
+gameActive = !gameActive;
+render();
+if (gameActive) setTimeout(initObstacleGame, 50);
+}
+function initObstacleGame() {
+const canvas = document.getElementById('restGameCanvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+let playerY = 110, velY = 0, gravity = 0.7, grounded = true;
+let obsX = 320, score = 0;
+const jump = () => { if (grounded) { velY = -11; grounded = false; } };
+canvas.onclick = jump;
+window.onkeydown = (e) => { if (e.code === 'Space' && gameActive) { e.preventDefault(); jump(); } };
+function loop() {
+if (!gameActive || !document.getElementById('restGameCanvas')) return;
+ctx.fillStyle = '#0f172a';
+ctx.fillRect(0, 0, 320, 150);
+// Chão
+ctx.fillStyle = '#334155';
+ctx.fillRect(0, 134, 320, 2);
+// Jogador
+velY += gravity;
+playerY += velY;
+if (playerY >= 110) { playerY = 110; velY = 0; grounded = true; }
+ctx.fillStyle = '#38bdf8';
+ctx.fillRect(35, playerY, 22, 24);
+// Obstáculo (Anilha)
+obsX -= 4.2;
+if (obsX < -20) { obsX = 320; score++; }
+ctx.fillStyle = '#2563eb';
+ctx.fillRect(obsX, 114, 18, 20);
+// Colisão
+if (35 < obsX + 18 && 57 > obsX && playerY + 24 > 114) {
+obsX = 320; score = 0;
+}
+ctx.fillStyle = '#94a3b8';
+ctx.font = 'bold 11px Inter';
+ctx.fillText('Pontos: ' + score + ' (Clique ou Espaço para pular)', 10, 18);
+requestAnimationFrame(loop);
+}
+loop();
+}
+// ================= AÇÕES DO ALUNO =================
+function toggleSet(exId, sIdx) {
+const st = state.students.find(s => s.id === state.currentUser.id);
+const list = st.workouts[state.selectedDay] || [];
+const ex = list.find(e => e.id === exId);
+if (!ex) return;
+ex.logs[sIdx].done = !ex.logs[sIdx].done;
+if (ex.logs[sIdx].done) {
+startRestTimer(ex.restPrescribed);
+if (ex.logs[sIdx].reps >= 10 && ex.logs[sIdx].weight > ex.base10RM) {
+ex.base10RM = ex.logs[sIdx].weight;
+}
+}
+const allDone = list.length > 0 && list.every(item => item.logs.every(l => l.done));
+if (allDone) {
+stopRestTimer();
+st.schedule[state.selectedDay].done = true;
+st.streak++;
+state.activeTab = 'support';
+}
+save();
+render();
+}
+function updateLog(exId, sIdx, field, val) {
+const st = state.students.find(s => s.id === state.currentUser.id);
+const ex = (st.workouts[state.selectedDay] || []).find(e => e.id === exId);
+if (!ex) return;
+ex.logs[sIdx][field] = Number(val);
+save();
+render();
+}
+function openReviewModal() {
+document.getElementById('reviewModal').classList.remove('hidden');
+}
+function closeReviewModal() {
+document.getElementById('reviewModal').classList.add('hidden');
+}
+function submitReviewRequest() {
+const st = state.students.find(s => s.id === state.currentUser.id);
+const coach = state.coaches.find(c => c.id === st.coachId) || state.coaches[0];
+const reason = document.getElementById('revReason').value;
+const notes = document.getElementById('revNotes').value.trim();
+state.reviewRequests.unshift({
+id: 'rev_' + Date.now(),
+studentId: st.id,
+studentName: st.name,
+coachId: coach.id,
+day: state.selectedDay,
+reason,
+notes,
+status: 'open',
+createdAt: 'Agora'
+});
+closeReviewModal();
+save();
+render();
+openWaModal(
+coach.whatsapp,
+'Notificar Professor Responsável',
+Solicitação registrada no app do Admin e pronta para ${coach.name}.,
+Olá ${coach.name}! Sou ${st.name} e solicitei revisão no treino de ${state.selectedDay}.\nMotivo: ${reason}\nObs: ${notes || 'Sem observações adicionais.'}
+);
+}
+// ================= AÇÕES ADMINISTRATIVAS & TREINADOR =================
+function approveStudent(stId, mode, freeDays = 0) {
+const st = state.students.find(s => s.id === stId);
+st.approvalStatus = 'approved';
+if (mode === 'free') {
+st.freeAccessDaysLeft = freeDays;
+st.active = true;
+st.paymentConfirmed = true;
+} else {
+st.hasSelectedPlan = false;
+st.freeAccessDaysLeft = 0;
+}
+save();
+render();
+openWaModal(
+st.whatsapp,
+'Acesso Aprovado — Notificar Aluno',
+Conta de ${st.name} liberada com sucesso.,
+mode === 'free'
+? Olá ${st.name}! Seu acesso gratuito (${freeDays === -1 ? 'Vitalício' : freeDays + ' dias'}) ao app ProTrain foi liberado. Já pode entrar e treinar!
+: Olá ${st.name}! Seu cadastro no app ProTrain foi aprovado. Acesse agora o portal para escolher seu plano e liberar seus treinos!
+);
+}
+function extendFreeAccess(stId, addDays) {
+const st = state.students.find(s => s.id === stId);
+st.freeAccessDaysLeft = addDays === -1 ? -1 : Math.max(0, st.freeAccessDaysLeft) + addDays;
+st.active = true;
+save();
+render();
+}
+function togglePaymentStatus(stId) {
+const st = state.students.find(s => s.id === stId);
+st.paymentConfirmed = !st.paymentConfirmed;
+if (st.paymentConfirmed) {
+st.active = true; // Reativa automaticamente ao confirmar pagamento
+st.hasSelectedPlan = true;
+}
+save();
+render();
+}
+function deactivateUnpaidStudent(stId) {
+const st = state.students.find(s => s.id === stId);
+if (st.paymentConfirmed) {
+alert('O aluno só pode ser desativado quando o pagamento estiver como NÃO CONFIRMADO.');
+return;
+}
+st.active = false;
+save();
+render();
+openWaModal(
+st.whatsapp,
+'Aluno Desativado por Falta de Confirmação',
+Acesso de ${st.name} bloqueado até confirmação do pagamento.,
+Olá ${st.name}! Como não identificamos a confirmação do seu pagamento, seu acesso ao app foi pausado. Envie o comprovante por aqui para reativarmos na hora!
+);
+}
+// ================= RENDERIZAÇÃO =================
+function render() {
+const root = document.getElementById('root');
+if (state.screen === 'login') {
+root.innerHTML = renderLogin();
+return;
+}
+if (state.screen === 'register') {
+root.innerHTML = renderRegister();
+return;
+}
+const isStudent = state.currentUser.role === 'student';
+if (isStudent) {
+root.innerHTML = renderStudentShell();
+} else {
+root.innerHTML = renderCoachShell();
+}
+}
+function renderLogin() {
+return `
+
+
+
+PT
+
+ProTrain Portal
+Acesso Inteligente • Treinamento & Consultoria
+🔐 Entrar com Biometria (Face ID / Digital)
+G Continuar com Google / Gmail
+Acesso Rápido por Perfil (Demonstração)
+Treinador Admin
+Controle total & Finanças
+Prof. Contratado
+Carteira & Indicações
+Aluno Presencial
+Carlos Silva (3x/sem)
+Aluna Consultoria
+Ana (Acesso Livre + 2.4km)
+Ainda não tem conta de aluno?
+Criar Conta de Aluno (Sujeito à aprovação do Admin) →
+
+
+
+
+`;
+}
+function renderRegister() {
+return `
+
+
+Cadastro de Novo Aluno
+Após o envio, o Treinador Administrador aprovará seu acesso para escolha do plano.
+Solicitar Acesso ao Portal
+← Voltar ao Login
+
+
+`;
+}
+// ================= SHELL DO ALUNO =================
+function renderStudentShell() {
+const st = state.students.find(s => s.id === state.currentUser.id);
+const coach = state.coaches.find(c => c.id === st.coachId) || state.coaches[0];
+// Bloqueio por falta de confirmação de pagamento
+if (!st.active && st.freeAccessDaysLeft === 0 && st.hasSelectedPlan) {
+return `
+
+
+🔒
+Acesso Pausado — Pagamento Não Confirmado
+Olá \({st.name}</strong>, seu plano <strong>\){state.plans[st.planKey].name} aguarda confirmação de pagamento pelo Treinador Administrador.
+Enviar Comprovante no WhatsApp
+Sair
+
+
+`;
+}
+const mustPickPlan = !st.hasSelectedPlan && st.freeAccessDaysLeft === 0;
+const tabs = mustPickPlan
+? [{ id: 'plans', label: 'Meus Planos (Escolha Obrigatória)' }]
+: [
+{ id: 'overview', label: 'Visão Geral' },
+{ id: 'workout', label: 'Meu Treinamento' },
+{ id: 'evolution', label: 'Evolução' },
+{ id: 'plans', label: 'Meus Planos' },
+{ id: 'support', label: 'Apoio Pós-Treino' }
+];
+if (mustPickPlan) state.activeTab = 'plans';
+const todayInfo = st.schedule[state.selectedDay];
+const exercises = st.workouts[state.selectedDay] || [];
+const currentExIdx = exercises.findIndex(e => !e.logs.every(l => l.done));
+let body = '';
+if (state.activeTab === 'overview') {
+body = ${st.freeAccessDaysLeft !== 0 ?
+
+🎁 Acesso Livre / Gratuito Ativo (${st.freeAccessDaysLeft === -1 ? 'Vitalício' : 'Restam ' + st.freeAccessDaysLeft + ' dias'})
+Concedido pelo Admin
+
+` : ''}
+Constância Ativa
+${st.streak} dias
+Treinador: ${coach.name}
+Duração Média
+${st.avgDuration}
+Distância até treinador: ${st.distanceKm} km
+Modalidade Atual
+${state.plans[st.planKey].name}
+${st.distanceKm <= 3 ? '✓ Elegível para Presencial (≤ 3km)' : 'Consultoria Remota'}
+${todayInfo.type} • ${todayInfo.time}
+
+${state.selectedDay}: ${todayInfo.title}
+Horário definido pela equipe técnica.
+Iniciar Treino
+Adiar / Pular
+
+
+; } else if (state.activeTab === 'workout') { body = 
+
+${DAYS.map(d => {
+const info = st.schedule[d];
+return `
+
+
+${d}
+${info.done ? '✓' : ''}
+${info.type}
+`;
+}).join('')}
+Treinamento do Dia em Destaque • ${state.selectedDay}
+${todayInfo.title} (${todayInfo.type})
+
+
+🛠️ Pedir Revisão do Treino
+
+${restSecondsLeft > 0 ? `
+
+
+Cronômetro de Descanso Ativo
+${restSecondsLeft}s
+${gameActive ? 'Fechar Jogo' : '🎮 Jogar Obstáculos no Descanso'}
+
+Pular Descanso
+
+
+${gameActive ? '' : ''}
+
+` : ''}
+${todayInfo.type === 'Descanso Total' ? `
+🔋
+Dia de Descanso Total (Zero Exercícios)
+Foque na recuperação muscular, hidratação e sono de qualidade.
+Confirmar Descanso ✓
+
+:
+
+${exercises.map((ex, idx) => {
+const allDone = ex.logs.every(l => l.done);
+const isCurrent = idx === currentExIdx;
+const calc = get1RMAndNext(ex);
+return `
+
+
+
+
+${isCurrent ? 'Em execução' : ''}
+${allDone ? '✓ Finalizado' : ''}
+Descanso prescrito: ${ex.restPrescribed}s
+
+${idx + 1}. ${ex.name}
+${ex.note}
+${ex.base10RM > 0 ? `
+1RM Estimado: ${calc.rm1} kg
+Próximo treino: \({calc.nextW} kg \){calc.hit10 ? '(↑ Regulou!)' : '(Focar em 10 reps)'}
+` : ''}
+${calc.restWarning ? <div class="mb-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-300 text-xs"> ⚠️ <strong>Alerta de Descanso:</strong> Você descansou menos que os ${ex.restPrescribed}s prescritos e não evoluiu a carga/repetições. Respeite o intervalo para recuperar sua força! </div> : ''}
+${ex.logs.map((l, sIdx) => `
+`).join('')}
+
+Série	Carga (kg)	Reps	Descanso Real (s)	Status
+#${l.set}
+				
+; }).join('')} </div> }
+; } else if (state.activeTab === 'plans') { const canMigratePresencial = st.distanceKm <= 3.0; body = 
+
+
+Verificador de Proximidade para Presencial (Raio Máximo: 3,0 km)
+Sua distância atual até \({coach.name}</strong>: <strong class="text-sky-400">\){st.distanceKm} km
+Simular km:
+
+
+${Object.entries(state.plans).map(([k, p]) => {
+const isPresencialBlocked = p.type === 'presencial' && !canMigratePresencial;
+const isCurrent = st.planKey === k && st.hasSelectedPlan;
+return `
+
+
+${p.type}
+${p.name}
+R\(\){p.price.toFixed(2)}
+${p.desc}
+${isPresencialBlocked
+? <button disabled class="w-full py-2 rounded-xl bg-slate-800 text-slate-500 text-xs font-bold">Bloqueado (> 3 km de distância)</button>
+: <button onclick="st.planKey='${k}';st.hasSelectedPlan=true;save();openWaModal('${state.coaches[0].whatsapp}','Contratar Plano','Solicitação enviada ao Admin','Olá Admin! Escolhi o ${p.name} (R$ ${p.price.toFixed(2)}). Aguardo confirmação!');render()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">${isCurrent ? 'Plano Selecionado ✓' : 'Escolher Este Plano'}</button>
 }
 
-function switchStudentTab(tabId) {
-  document.querySelectorAll("#studentViews .view").forEach(v => v.classList.remove("active"));
-  document.querySelectorAll("#studentNav .nav-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("view-" + tabId).classList.add("active");
-  document.getElementById("nav-" + tabId).classList.add("active");
-  if (tabId === "st-evo") renderStudentEvolution();
+
+; }).join('')} </div> ;
+} else if (state.activeTab === 'support') {
+body = `
+
+🏆
+Treino Finalizado com Êxito!
+Parabéns, ${st.name}! Cada sessão concluída aproxima você do seu objetivo. Hidrate-se e priorize sua recuperação hoje.
+Voltar para Visão Geral
+
+; } else { body = 
+
+Evolução de Cargas & 1RM Estimado
+${Object.values(st.workouts).flat().map(ex => {
+const c = get1RMAndNext(ex);
+return <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 mb-2 flex justify-between text-xs"><span class="font-bold text-white">${ex.name}</span><span class="text-sky-400">1RM: ${c.rm1}kg • Próximo: ${c.nextW}kg</span></div>;
+}).join('')}
+
+`;
 }
+return `
+PT
+${st.name}
+Portal do Aluno
+Sair
 
-function switchAdminTab(tabId) {
-  document.querySelectorAll("#adminViews .view").forEach(v => v.classList.remove("active"));
-  document.querySelectorAll("#adminNav .nav-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("view-" + tabId).classList.add("active");
-  document.getElementById("nav-" + tabId).classList.add("active");
-  if (tabId === "adm-students") renderAdminDashboard();
+
+
+${tabs.map(t => <button onclick="state.activeTab='${t.id}';render()" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap ${state.activeTab === t.id ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-400'}">${t.label}</button>).join('')}
+
+${body}
+
+`;
 }
-
-// ============================================================================
-// CÁLCULOS & FUNÇÕES DO ALUNO
-// ============================================================================
-function getMetaKey(student, ex) {
-  return student.trim().toLowerCase() + "::" + ex;
+// ================= SHELL DO TREINADOR (ADMIN & CONTRATADO) =================
+function renderCoachShell() {
+const me = state.coaches.find(c => c.id === state.currentUser.id);
+const isAdmin = me.isAdmin;
+const visibleStudents = (isAdmin || me.permissions.globalStudents)
+? state.students
+: state.students.filter(s => s.coachId === me.id);
+const activeCount = visibleStudents.filter(s => s.active).length;
+const confirmedCount = visibleStudents.filter(s => s.paymentConfirmed).length;
+const unconfirmedCount = visibleStudents.filter(s => !s.paymentConfirmed).length;
+const deactivatedCount = visibleStudents.filter(s => !s.active).length;
+const tabs = [
+{ id: 'agenda', label: 'Agenda & Descanso' },
+{ id: 'builder', label: 'Treinos, 1RM & Revisões' },
+{ id: 'evolution', label: 'Evolução Treino a Treino' },
+...(isAdmin ? [
+{ id: 'team', label: 'Equipe, Permissões & Aprovações' },
+{ id: 'finance', label: 'Financeiro, Pagamentos & Gratuidade'
 }
+] : [
+{ id: 'referral', label: 'Minhas Indicações & Repasses' }
+])
+];
+if (!tabs.some(t => t.id === state.activeTab)) state.activeTab = 'agenda';
+const st = visibleStudents.find(s => s.id === state.selectedStudentId) || visibleStudents[0];
+let body = '';
+if (state.activeTab === 'agenda' && st) {
+body = <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> \${DAYS.map(day => { const info = st.schedule[day]; const conflict = info.type === 'Presencial' && state.students.find(o => o.id !== st.id && o.active && o.schedule[day].type === 'Presencial' && o.schedule[day].time === info.time); return
 
-function roundPlate(val, inc) {
-  if (!inc || inc <= 0) return Math.round(val * 10) / 10;
-  return Math.round(val / inc) * inc;
+
+${day}
+
+<option value="Presencial" ${info.type === 'Presencial' ? 'selected' : ''}>Presencial
+<option value="Online" ${info.type === 'Online' ? 'selected' : ''}>Online
+<option value="Descanso Ativo" ${info.type === 'Descanso Ativo' ? 'selected' : ''}>Descanso Ativo
+<option value="Descanso Total" ${info.type === 'Descanso Total' ? 'selected' : ''}>Descanso Total
+
+
+
+
+${conflict ? <p class="text-[11px] text-red-400 mt-2 font-bold">⚠️ Conflito com \${conflict.name}</p> : ''}
+
+; }).join('')} </div> ;
+} else if (state.activeTab === 'builder' && st) {
+const myReviews = state.reviewRequests.filter(r => isAdmin || r.coachId === me.id);
+const exercises = st.workouts[state.selectedDay] || [];
+body = \${myReviews.length ?
+
+🔔 Solicitações de Revisão de Treino (${myReviews.filter(r => r.status === 'open').length} pendentes)
+
+${myReviews.map(r => `
+
+
+r.studentName ({r.day}) — ${r.reason}
+${r.notes}
+${r.status === 'done' ? 'Revisado ✓' : 'Marcar Revisado'}
+
+
+).join('')} </div> </div>  : ''}
+${DAYS.map(d => <button onclick="state.selectedDay='${d}';render()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${d === state.selectedDay ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-400'}">${d}</button>).join('')}
+${exercises.map(ex => {
+const calc = get1RMAndNext(ex);
+return `
+
+
+${ex.name}
+10RM: ${ex.base10RM}kg • 1RM Auto: calc.rm1kg • Descanso: {ex.restPrescribed}s
+${calc.restWarning ? '⚠️ Alerta: Aluno descansou menos que o prescrito e estagnou!' : ''}
+
+
+Sobrescrever próxima carga (kg):
+
+
+
+; }).join('')} </div> ;
+} else if (state.activeTab === 'evolution' && st) {
+body = <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5"> <h3 class="text-base font-bold text-white mb-4">Evolução Treino Após Treino — \({st.name}</h3>\){Object.values(st.workouts).flat().map(ex =>
+
+${ex.name}
+
+${(ex.history || []).map(h => `
+h.session ({h.date})
+${h.weight}kg × h.reps reps • Descanso: {h.rest}s
+).join('')} </div> </div> ).join('')}
+
+; } else if (state.activeTab === 'team' && isAdmin) { const pending = state.students.filter(s => s.approvalStatus === 'pending'); body = 
+
+Novos Cadastros Aguardando Aprovação (\({pending.length})</h3>\){pending.length === 0 ? 'Nenhuma solicitação pendente.' : pending.map(p => <div class="p-3 bg-slate-950 border border-slate-800 rounded-xl flex flex-wrap justify-between items-center gap-2 mb-2 text-xs"> <div><strong class="text-white">${p.name}</strong> (${p.email})</div> <div class="flex gap-2"> <button onclick="approveStudent('${p.id}', 'plans')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold">Aceitar → Enviar para Planos</button> <button onclick="approveStudent('${p.id}', 'free', 15)" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-500/40 font-bold">Liberar Acesso Livre (15d)</button> </div> </div>).join('')}
+Treinadores Contratados, Permissões & Carteira
+${state.coaches.filter(c => !c.isAdmin).map(c => `
+
+
+${c.name}
+Link de indicação: ?ref=${c.refCode}
+${c.active ? 'Treinador Ativo (Desativar)' : '🔒 Treinador Desativado (Reativar)'}
+
+
+<input type="checkbox" c.permissions.globalStudents ? 'checked' : '' onchange="state.coaches.find(x=>x.id=='{c.id}').permissions.globalStudents=this.checked;save();render()" /> Ver carteira global
+<input type="checkbox" c.permissions.approveUsers ? 'checked' : '' onchange="state.coaches.find(x=>x.id=='{c.id}').permissions.approveUsers=this.checked;save();render()" /> Aprovar cadastros
+<input type="checkbox" c.permissions.grantFree ? 'checked' : '' onchange="state.coaches.find(x=>x.id=='{c.id}').permissions.grantFree=this.checked;save();render()" /> Conceder acesso livre
+).join('')} </div> ;
+} else if (state.activeTab === 'finance' && isAdmin) {
+body = `
+
+
+Configuração Fiscal & Repasses
+Tarifa padrão de indicação: R$ 20,00 fixo + 20% + Imposto
+Imposto (%):
+
+
+Controle de Pagamentos, Acesso Gratuito & Isenção/Estorno
+${state.students.map(s => `
+`).join('')}
+
+Aluno	Treinador	Acesso Livre (Admin)	Pagamento	Status Conta	Tarifas / Estorno
+${s.name}
+				${s.active
+? <button onclick="deactivateUnpaidStudent('\${s.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white font-bold">Desativar</button>
+: <span class="text-red-400 font-bold">🔒 Desativado</span>
+}	
+
+; } else if (state.activeTab === 'referral' && !isAdmin) { const myRefStudents = state.students.filter(s => s.referredByCoachId === me.id); body = 
+
+Seu Link Exclusivo de Indicação
+https://protrain.app/?ref=${me.refCode}
+Copiar Link
+Extrato dos Seus Alunos Indicados (Tarifa R$ 20 + 20% + Impostos)
+${myRefStudents.map(s => {
+const sp = calcConsultSplit(s);
+return `
+`;
+}).join('')}
+
+Aluno Indicado	Valor Definido por Você	Tarifa Fixa + 20%	Imposto (${state.taxRatePercent}%)	Estorno Admin	Seu Líquido
+${s.name}
+	R\( <input type="number" value="\){sp.gross}" onchange="state.students.find(x=>x.id=='${s.id}').customConsultPrice=Number(this.value);save();render()" class="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" />	{s.feeExempt ? 'Isento pelo Admin' : '- R ' + (sp.fixedFee + sp.varFee).toFixed(2)}	• R\(\){sp.tax.toFixed(2)}
+	• R\(\){(s.clawbackAmount || 0).toFixed(2)}
+	R\(\){sp.net.toFixed(2)}
+
+`;
 }
+return `
+PT
+${me.name}
+${isAdmin ? 'Treinador Administrador' : 'Treinador Contratado'}
+Aluno:
 
-function calcEstimated1RM(load, reps, factor) {
-  const denom = 1.0278 - (0.0278 * Math.min(reps, 30));
-  if (denom <= 0.1) return load * 2;
-  return (load / denom) * factor;
+${visibleStudents.map(s => <option value="${s.id}" ${st && s.id === st.id ? 'selected' : ''}>${s.name}</option>).join('')}
+
+Sair
+
+Total de Alunos
+${visibleStudents.length}
+Ativos / Confirmados
+${confirmedCount}
+Pgto Não Confirmado
+${unconfirmedCount}
+Desativados
+${deactivatedCount}
+${tabs.map(t => <button onclick="state.activeTab='${t.id}';render()" class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap ${state.activeTab === t.id ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-400'}">${t.label}</button>).join('')}
+${body}
+
+`;
 }
-
-function onExerciseChange() {
-  const exName = document.getElementById("exSelect").value;
-  const exObj = EXERCISES.find(e => e.name === exName);
-  document.getElementById("muscleGroupDisplay").textContent = exObj ? exObj.group : "-";
-
-  const userExRecs = myStudentRecords.filter(r => r.exercicio === exName);
-  if (userExRecs.length > 0) {
-    const last = userExRecs[userExRecs.length - 1];
-    document.getElementById("loadInput").value = last.carga;
-    document.getElementById("repsInput").value = last.reps;
-  }
-  recalc();
-}
-
-function recalc() {
-  const exName = document.getElementById("exSelect").value;
-  const load = parseFloat(document.getElementById("loadInput").value) || 0;
-  const reps = parseInt(document.getElementById("repsInput").value) || 1;
-  const factor = parseFloat(document.getElementById("restSelect").value) || 1.25;
-  const inc = parseFloat(document.getElementById("incInput").value) || 5;
-
-  const estToday = calcEstimated1RM(load, reps, factor);
-  document.getElementById("rmEstToday").textContent = estToday.toFixed(1) + " kg";
-
-  const key = getMetaKey(activeStudent, exName);
-  let rmMeta = lockedMetas[key];
-  if (!rmMeta || rmMeta <= 0) {
-    rmMeta = Math.round(estToday * 10) / 10;
-    lockedMetas[key] = rmMeta;
-    localStorage.setItem("forcapro_metas", JSON.stringify(lockedMetas));
-  }
-
-  document.getElementById("rmMetaDisplay").textContent = rmMeta.toFixed(1) + " kg";
-  const target6Exact = rmMeta * 0.85;
-  const target6Prac = Math.max(load + inc, roundPlate(target6Exact, inc));
-  document.getElementById("target6Display").textContent = roundPlate(target6Exact, inc).toFixed(1) + " kg";
-
-  const alertBox = document.getElementById("orderAlertBox");
-  alertBox.className = "alert-box";
-
-  if (load >= rmMeta && load > 0) {
-    const nextMeta = Math.round(Math.max(estToday, load * 1.15) * 10) / 10;
-    alertBox.classList.add("congrats");
-    alertBox.innerHTML = `🎉 PARABÉNS PELA CONQUISTA!<br>Você atingiu/superou seu 1RM Meta (${rmMeta.toFixed(1)} kg)! Ao salvar, seu novo 1RM Meta será recalculado para <strong>${nextMeta.toFixed(1)} kg</strong>.`;
-  } else if (reps >= 10) {
-    alertBox.innerHTML = `⬆️ AUMENTAR CARGA AGORA!<br>Você atingiu ${reps} repetições com ${load.toFixed(1)} kg. Suba para <strong>${target6Prac.toFixed(1)} kg</strong> no próximo treino para retornar a <strong>6 repetições</strong>.`;
-  } else if (reps >= 6) {
-    alertBox.classList.add("maintain");
-    alertBox.innerHTML = `✅ MANTER CARGA (${load.toFixed(1)} kg)<br>Dentro da zona de força (6 a 9 reps). Foque em progredir até bater 10 repetições.`;
-  } else {
-    const lowerPrac = roundPlate(target6Exact, inc);
-    alertBox.innerHTML = `⬇️ AJUSTAR CARGA PARA ${lowerPrac.toFixed(1)} kg<br>Abaixo de 6 repetições. Reduza levemente para consolidar a técnica na faixa de 6 a 7 reps.`;
-  }
-
-  const tbody = document.getElementById("rmTableBody");
-  tbody.innerHTML = "";
-  ZONES.forEach(z => {
-    const exact = rmMeta * z.pct;
-    const prac = roundPlate(exact, inc);
-    const tr = document.createElement("tr");
-    if (z.reps === 1) tr.className = "hl-1";
-    if (z.reps === 6) tr.className = "hl-6";
-    if (z.reps === 10) tr.className = "hl-10";
-    tr.innerHTML = `
-      <td><strong>${z.reps}</strong></td>
-      <td>${Math.round(z.pct * 100)}%</td>
-      <td style="text-align:left;">${z.label}</td>
-      <td>${exact.toFixed(1)} kg</td>
-      <td><strong>${prac.toFixed(1)} kg</strong></td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-async function saveWorkout() {
-  const exName = document.getElementById("exSelect").value;
-  const exObj = EXERCISES.find(e => e.name === exName);
-  const load = parseFloat(document.getElementById("loadInput").value) || 0;
-  const reps = parseInt(document.getElementById("repsInput").value) || 1;
-  const restSel = document.getElementById("restSelect");
-  const restLabel = restSel.options[restSel.selectedIndex].text.split(" ")[0] + " min";
-  const factor = parseFloat(restSel.value) || 1.25;
-
-  if (load <= 0) { alert("Informe uma carga válida."); return; }
-
-  const key = getMetaKey(activeStudent, exName);
-  let rmMeta = lockedMetas[key] || Math.round(calcEstimated1RM(load, reps, factor) * 10) / 10;
-
-  const rec = {
-    id: String(Date.now()),
-    data: new Date().toLocaleDateString("pt-BR"),
-    aluno: activeStudent,
-    exercicio: exName,
-    grupo: exObj ? exObj.group : "-",
-    carga: load,
-    reps: reps,
-    descanso: restLabel,
-    rmMeta: rmMeta
-  };
-
-  myStudentRecords.push(rec);
-  localStorage.setItem("forcapro_my_records", JSON.stringify(myStudentRecords));
-
-  // Atualiza também cópia local do admin caso ambos testem no mesmo dispositivo
-  allAdminRecords.push(rec);
-  localStorage.setItem("forcapro_admin_records", JSON.stringify(allAdminRecords));
-
-  if (load >= rmMeta) {
-    const estToday = calcEstimated1RM(load, reps, factor);
-    lockedMetas[key] = Math.round(Math.max(estToday, load * 1.15) * 10) / 10;
-    localStorage.setItem("forcapro_metas", JSON.stringify(lockedMetas));
-    showToast("🎉 Meta batida! Novo 1RM: " + lockedMetas[key] + " kg");
-  } else {
-    showToast("✅ Treino salvo com sucesso!");
-  }
-
-  recalc();
-  renderStudentEvolution();
-
-  if (cloudUrl) {
-    try {
-      await fetch(cloudUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "save", record: rec })
-      });
-    } catch (err) {}
-  }
-}
-
-async function deleteRecordById(id) {
-  if (!confirm("Deseja realmente excluir este registro?")) return;
-  myStudentRecords = myStudentRecords.filter(r => String(r.id) !== String(id));
-  allAdminRecords = allAdminRecords.filter(r => String(r.id) !== String(id));
-  localStorage.setItem("forcapro_my_records", JSON.stringify(myStudentRecords));
-  localStorage.setItem("forcapro_admin_records", JSON.stringify(allAdminRecords));
-
-  if (currentRole === "student") renderStudentEvolution();
-  if (currentRole === "admin") renderAdminDashboard();
-  showToast("🗑️ Registro excluído!");
-
-  if (cloudUrl) {
-    try {
-      await fetch(cloudUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "delete", id: String(id) })
-      });
-    } catch (err) {}
-  }
-}
-
-function deleteLastMyRecord() {
-  if (myStudentRecords.length === 0) {
-    showToast("Você ainda não possui registros para excluir.");
-    return;
-  }
-  const last = myStudentRecords[myStudentRecords.length - 1];
-  deleteRecordById(last.id);
-}
-
-function renderStudentEvolution() {
-  const exName = document.getElementById("evoExSelect").value;
-  // Garante isolamento: filtra somente registros do aluno ativo
-  const filtered = myStudentRecords.filter(
-    r => r.aluno.trim().toLowerCase() === activeStudent.toLowerCase() && r.exercicio === exName
-  );
-
-  const tbody = document.getElementById("evoTableBody");
-  tbody.innerHTML = "";
-
-  if (filtered.length === 0) {
-    document.getElementById("kpiFirst").textContent = "-";
-    document.getElementById("kpiLast").textContent = "-";
-    document.getElementById("kpiGain").textContent = "-";
-    tbody.innerHTML = `<tr><td colspan="6" style="padding:18px; color:#64748B;">Você ainda não salvou treinos para <strong>${exName}</strong>.</td></tr>`;
-    return;
-  }
-
-  const first = filtered[0].carga;
-  const last = filtered[filtered.length - 1].carga;
-  const diff = last - first;
-  const pct = first > 0 ? ((diff / first) * 100).toFixed(1) : "0.0";
-
-  document.getElementById("kpiFirst").textContent = first.toFixed(1) + " kg";
-  document.getElementById("kpiLast").textContent = last.toFixed(1) + " kg";
-  document.getElementById("kpiGain").textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)} kg (${pct}%)`;
-
-  filtered.forEach((rec, idx) => {
-    let evoLabel = "Início";
-    if (idx > 0) {
-      const stepDiff = rec.carga - filtered[idx - 1].carga;
-      evoLabel = stepDiff > 0 ? `+${stepDiff.toFixed(1)} kg` : (stepDiff === 0 ? "0 kg" : `${stepDiff.toFixed(1)} kg`);
-    }
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><strong>#${idx + 1}</strong></td>
-      <td>${rec.data}</td>
-      <td><strong>${rec.carga.toFixed(1)} kg</strong></td>
-      <td>${rec.reps}</td>
-      <td style="color:${idx > 0 && rec.carga > filtered[idx - 1].carga ? '#145A32' : '#334155'}; font-weight:700;">${evoLabel}</td>
-      <td><button class="btn-del-row" onclick="deleteRecordById('${rec.id}')">Excluir</button></td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-// ============================================================================
-// FUNÇÕES EXCLUSIVAS DO ADMINISTRADOR / TREINADOR
-// ============================================================================
-function renderAdminDashboard() {
-  const students = [...new Set(allAdminRecords.map(r => r.aluno.trim()))].filter(Boolean).sort();
-  const stSelect = document.getElementById("admStudentSelect");
-  const prevSelection = stSelect.value;
-  stSelect.innerHTML = "";
-
-  if (students.length === 0) {
-    const opt = document.createElement("option");
-    opt.value = "";
-    opt.textContent = "Nenhum aluno registrado ainda";
-    stSelect.appendChild(opt);
-  } else {
-    students.forEach(st => {
-      const opt = document.createElement("option");
-      opt.value = st;
-      opt.textContent = st;
-      stSelect.appendChild(opt);
-    });
-    if (students.includes(prevSelection)) stSelect.value = prevSelection;
-  }
-
-  const chosenStudent = stSelect.value;
-  const chosenEx = document.getElementById("admExSelect").value;
-
-  // 1. Tabela detalhada do exercício selecionado
-  const filtered = allAdminRecords.filter(
-    r => r.aluno.trim() === chosenStudent && r.exercicio === chosenEx
-  );
-
-  const tbody = document.getElementById("admTableBody");
-  tbody.innerHTML = "";
-
-  if (filtered.length === 0) {
-    document.getElementById("admKpiFirst").textContent = "-";
-    document.getElementById("admKpiLast").textContent = "-";
-    document.getElementById("admKpiGain").textContent = "-";
-    tbody.innerHTML = `<tr><td colspan="7" style="padding:16px; color:#64748B;">Sem registros deste aluno para <strong>${chosenEx}</strong>.</td></tr>`;
-  } else {
-    const first = filtered[0].carga;
-    const last = filtered[filtered.length - 1].carga;
-    const diff = last - first;
-    const pct = first > 0 ? ((diff / first) * 100).toFixed(1) : "0.0";
-
-    document.getElementById("admKpiFirst").textContent = first.toFixed(1) + " kg";
-    document.getElementById("admKpiLast").textContent = last.toFixed(1) + " kg";
-    document.getElementById("admKpiGain").textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)} kg (${pct}%)`;
-
-    filtered.forEach((rec, idx) => {
-      let stepLabel = "Base";
-      if (idx > 0) {
-        const d = rec.carga - filtered[idx - 1].carga;
-        stepLabel = d > 0 ? `+${d.toFixed(1)} kg` : (d === 0 ? "0 kg" : `${d.toFixed(1)} kg`);
-      }
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>#${idx + 1}</strong></td>
-        <td>${rec.data}</td>
-        <td><strong>${rec.carga.toFixed(1)} kg</strong></td>
-        <td>${rec.reps}</td>
-        <td>${rec.rmMeta.toFixed(1)} kg</td>
-        <td style="font-weight:700; color:${idx > 0 && rec.carga > filtered[idx - 1].carga ? '#145A32' : '#334155'};">${stepLabel}</td>
-        <td><button class="btn-del-row" onclick="deleteRecordById('${rec.id}')">Excluir</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  // 2. Resumo geral de todos os exercícios praticados pelo aluno escolhido
-  const sumBody = document.getElementById("admSummaryBody");
-  sumBody.innerHTML = "";
-  const studentAllRecs = allAdminRecords.filter(r => r.aluno.trim() === chosenStudent);
-  const studentExercises = [...new Set(studentAllRecs.map(r => r.exercicio))];
-
-  if (studentExercises.length === 0) {
-    sumBody.innerHTML = `<tr><td colspan="5" style="padding:14px; color:#64748B;">Nenhum exercício registrado para este aluno.</td></tr>`;
-  } else {
-    studentExercises.forEach(exName => {
-      const exList = studentAllRecs.filter(r => r.exercicio === exName);
-      const ini = exList[0].carga;
-      const cur = exList[exList.length - 1].carga;
-      const gain = cur - ini;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td style="text-align:left; font-weight:700;">${exName}</td>
-        <td>${ini.toFixed(1)} kg</td>
-        <td><strong>${cur.toFixed(1)} kg</strong></td>
-        <td style="color:${gain > 0 ? '#145A32' : '#334155'}; font-weight:800;">${gain >= 0 ? "+" : ""}${gain.toFixed(1)} kg</td>
-        <td>${exList.length}</td>
-      `;
-      sumBody.appendChild(tr);
-    });
-  }
-}
-
-// ============================================================================
-// SINCRONIZAÇÃO NUVEM & COMPARTILHAMENTO
-// ============================================================================
-function updateSyncBadge() {
-  const dot = document.getElementById("syncDot");
-  const txt = document.getElementById("syncText");
-  if (cloudUrl) {
-    dot.classList.remove("local");
-    txt.textContent = "Nuvem Ativa";
-  } else {
-    dot.classList.add("local");
-    txt.textContent = "Modo Local";
-  }
-}
-
-function manualSync() {
-  if (!cloudUrl) {
-    showToast(currentRole === "admin" ? "Configure a URL na aba Configurar & Enviar." : "Operando em modo local.");
-    return;
-  }
-  if (currentRole === "admin") syncAdminData(false);
-  else syncStudentData(false);
-}
-
-async function syncStudentData(silent = false) {
-  if (!cloudUrl || !activeStudent) return;
-  try {
-    if (!silent) showToast("Atualizando seus treinos...");
-    const url = `${cloudUrl}?role=student&student=${encodeURIComponent(activeStudent)}`;
-    const res = await fetch(url);
-    const json = await res.json();
-    if (json && json.status === "ok" && Array.isArray(json.records)) {
-      myStudentRecords = json.records;
-      localStorage.setItem("forcapro_my_records", JSON.stringify(myStudentRecords));
-      renderStudentEvolution();
-      if (!silent) showToast("✅ Seus treinos foram atualizados!");
-    }
-  } catch (err) {
-    if (!silent) showToast("Não foi possível conectar à nuvem.");
-  }
-}
-
-async function syncAdminData(silent = false) {
-  if (!cloudUrl) {
-    if (!silent) showToast("Configure a URL do Google Script na aba Configurar.");
-    return;
-  }
-  try {
-    if (!silent) showToast("Buscando treinos dos alunos...");
-    const url = `${cloudUrl}?role=admin&pass=${encodeURIComponent(adminPass)}`;
-    const res = await fetch(url);
-    const json = await res.json();
-    if (json && json.status === "unauthorized") {
-      alert("Senha de Administrador não confere com a senha configurada no Google Apps Script!");
-      return;
-    }
-    if (json && json.status === "ok" && Array.isArray(json.records)) {
-      allAdminRecords = json.records;
-      localStorage.setItem("forcapro_admin_records", JSON.stringify(allAdminRecords));
-      renderAdminDashboard();
-      if (!silent) showToast("✅ Dados de todos os alunos atualizados!");
-    }
-  } catch (err) {
-    if (!silent) showToast("Erro ao sincronizar dados da nuvem.");
-  }
-}
-
-function saveAdminSettings() {
-  cloudUrl = document.getElementById("cloudUrlInput").value.trim();
-  const newPass = document.getElementById("adminPassInput").value.trim();
-  if (newPass) adminPass = newPass;
-  localStorage.setItem("forcapro_cloud_url", cloudUrl);
-  localStorage.setItem("forcapro_admin_pass", adminPass);
-  updateSyncBadge();
-  showToast("Configurações de Administrador salvas!");
-  if (cloudUrl) syncAdminData(false);
-}
-
-function shareStudentLinkWhatsApp() {
-  const baseUrl = window.location.href.split("?")[0];
-  // Gera link exclusivo do aluno (?mode=student) já conectado à API da nuvem
-  const studentUrl = cloudUrl
-    ? `${baseUrl}?mode=student&api=${encodeURIComponent(cloudUrl)}`
-    : `${baseUrl}?mode=student`;
-
-  const msg = `Olá! Acesse nosso aplicativo exclusivo para registrar suas cargas e acompanhar sua evolução nos treinos:
-
-${studentUrl}
-
-Dica: Abra no navegador do celular e toque em "Adicionar à tela inicial"!`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
-}
-
-function exportAdminCSV() {
-  if (allAdminRecords.length === 0) {
-    alert("Nenhum registro de aluno encontrado para exportar.");
-    return;
-  }
-  let csv = "ID;Data;Aluno;Exercicio;Grupo_Muscular;Carga_kg;Repeticoes;Descanso;1RM_Meta_kg\n";
-  allAdminRecords.forEach(r => {
-    csv += `${r.id};${r.data};${r.aluno};${r.exercicio};${r.grupo};${r.carga};${r.reps};${r.descanso};${r.rmMeta}\n`;
-  });
-  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "todos_alunos_evolucao_forcapro.csv";
-  a.click();
-}
-
-window.onload = init;
-</script>
-</body>
-</html>
+render();
