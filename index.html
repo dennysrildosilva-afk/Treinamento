@@ -2,21 +2,21 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karina Silva Personal - Consultoria & Treinos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TreinoPro — Gestão de Treinos</title>
   <style>
     :root {
-      --bg-main: #0e1015;
-      --bg-card: #161922;
-      --bg-input: #1e222d;
-      --border: #2a2f3d;
-      --gold: #e5b842;
-      --gold-hover: #f0c654;
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --blue-badge: #1d4ed8;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #273549;
+      --border: #334155;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 12px;
     }
 
     * {
@@ -27,1441 +27,764 @@
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding-bottom: 48px;
-    }
-
-    /* Header */
-    header {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand h1 {
-      color: var(--gold);
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    .brand span {
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .btn-logout {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-logout:hover {
-      border-color: var(--red);
-      color: var(--red);
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 60px;
+      line-height: 1.45;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 20px 16px;
     }
 
-    /* Auth Screen */
-    .auth-box {
-      max-width: 440px;
-      margin: 40px auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 22px;
-    }
-
-    .auth-tabs {
+    header {
       display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-      background: var(--bg-input);
-      padding: 4px;
-      border-radius: 10px;
-    }
-
-    .auth-tab {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .auth-tab.active {
-      background: var(--gold);
-      color: #111;
-    }
-
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 20px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 12px 14px;
-      background: var(--bg-card);
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      border-radius: 12px;
-      font-weight: 600;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: 0.2s;
-      text-align: center;
-      white-space: nowrap;
+      transition: all 0.2s;
     }
 
-    .nav-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(229, 184, 66, 0.08);
+    .tab-btn.active {
+      background: var(--primary);
+      color: #052e16;
     }
 
-    /* Cards & Forms */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
     .card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
-    .card-title {
-      color: var(--gold);
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .form-group {
+      align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 6px;
-      font-weight: 500;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 1rem;
       outline: none;
-      transition: 0.2s;
+      transition: border-color 0.2s;
     }
 
     input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
+      border-color: var(--primary);
     }
 
-    .btn-primary {
-      width: 100%;
-      background: var(--gold);
-      color: #111;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
+    .workout-title-input {
+      font-size: 1.05rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s;
+      border: 1.5px solid var(--primary);
+      background: #0b1220;
     }
 
-    .btn-primary:hover {
-      background: var(--gold-hover);
-    }
-
-    .btn-secondary {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-approve { background: var(--green); color: #fff; }
-    .btn-reject { background: var(--red); color: #fff; }
-
-    /* Workout Builder Specific UI */
-    .split-selector {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .split-option {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 6px;
-      border-radius: 10px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      transition: 0.2s;
-    }
-
-    .split-option small {
-      display: block;
-      font-weight: 400;
-      font-size: 0.72rem;
-      margin-top: 2px;
-    }
-
-    .split-option.active {
-      background: rgba(229, 184, 66, 0.14);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .workout-letter-tabs {
-      display: flex;
-      gap: 8px;
-      margin: 16px 0;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      overflow-x: auto;
-    }
-
-    .letter-pill {
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .letter-pill.active {
-      background: var(--gold);
-      color: #111;
-      border-color: var(--gold);
-    }
-
-    .letter-count {
-      background: rgba(0, 0, 0, 0.25);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-    }
-
-    .builder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .builder-grid {
-        grid-template-columns: 1fr;
-      }
-      .split-selector {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .sets-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Video Preview Card */
-    .video-preview-box {
-      background: #10131a;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-      display: none;
-    }
-
-    .video-preview-box.visible {
-      display: block;
-    }
-
-    .video-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .video-frame-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-frame-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Exercise Item Card */
     .exercise-item {
-      background: var(--bg-input);
+      background: var(--surface-light);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      margin-top: 12px;
     }
 
-    .exercise-info h4 {
-      color: var(--text-main);
-      font-size: 0.96rem;
-      margin-bottom: 4px;
-    }
-
-    .exercise-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .exercise-meta span {
-      background: rgba(229, 184, 66, 0.1);
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .exercise-notes {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .exercise-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: flex-end;
-    }
-
-    .btn-video-watch {
-      background: rgba(29, 78, 216, 0.2);
-      border: 1px solid #3b82f6;
-      color: #93c5fd;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-video-watch:hover {
-      background: #2563eb;
-      color: #fff;
-    }
-
-    /* Student List & Status */
-    .student-row {
+    .exercise-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+    }
+
+    .btn-remove {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
       font-weight: 700;
+      cursor: pointer;
     }
 
-    .badge-blue { background: var(--blue-badge); color: #fff; }
-    .badge-gold { background: rgba(229, 184, 66, 0.18); color: var(--gold); }
-
-    .alert-box {
-      background: rgba(229, 184, 66, 0.08);
-      border: 1px solid rgba(229, 184, 66, 0.35);
-      color: #f3d078;
-      padding: 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.5;
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .hidden { display: none !important; }
+    .metrics-row {
+      display: flex;
+      gap: 8px;
+    }
 
-    /* Modal for Student Video Playback */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+    .metrics-row > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-add-exercise {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .add-workout-box {
+      width: 100%;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      color: var(--primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .add-workout-box:active {
+      transform: scale(0.99);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: #052e16;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Animação Automática Estilo Vila do Chaves */
+    .anim-stage {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 65%, #d6b88d 65%, #b89463 100%);
+      border-radius: 10px;
+      border: 2px solid #475569;
+      overflow: hidden;
+      position: relative;
+      height: 175px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 999;
     }
 
-    .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .anim-caption {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .anim-stage svg {
       width: 100%;
-      max-width: 600px;
-      padding: 18px;
+      height: 100%;
+      display: block;
+    }
+
+    /* Keyframes das animações contínuas sem apertar play */
+    @keyframes chavesSquat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(24px); }
+    }
+    @keyframes quicoBench {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes madrugaCurl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-65deg); }
+    }
+    @keyframes barrigaDeadlift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(18px); }
+    }
+    @keyframes chiquinhaPress {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-22px); }
+    }
+    @keyframes kikoRow {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-18px); }
+    }
+
+    .anim-squat { animation: chavesSquat 1.4s ease-in-out infinite; }
+    .anim-bench { animation: quicoBench 1.3s ease-in-out infinite; }
+    .anim-curl { transform-origin: 155px 92px; animation: madrugaCurl 1.2s ease-in-out infinite; }
+    .anim-deadlift { animation: barrigaDeadlift 1.5s ease-in-out infinite; }
+    .anim-press { animation: chiquinhaPress 1.3s ease-in-out infinite; }
+    .anim-row { animation: kikoRow 1.3s ease-in-out infinite; }
+
+    .student-workout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .student-workout-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .student-ex-card {
+      background: var(--surface-light);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .student-ex-name {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .student-ex-meta {
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #052e16;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 99;
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header id="appHeader" class="hidden">
-    <div class="brand">
-      <h1>Karina Silva Personal</h1>
-      <span id="headerSubtitle">Carregando...</span>
-    </div>
-    <button class="btn-logout" onclick="logout()">Sair</button>
-  </header>
-
   <div class="container">
+    <header>
+      <h1>TreinoPro</h1>
+      <span style="font-size: 0.82rem; color: var(--muted); font-weight: 600;">Montagem &amp; Execução</span>
+    </header>
 
-    <!-- AUTH SCREEN -->
-    <div id="authScreen" class="auth-box">
-      <div style="text-align:center; margin-bottom:20px;">
-        <h2 style="color:var(--gold); font-size:1.3rem; letter-spacing:0.5px;">KARINA SILVA PERSONAL</h2>
-        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:4px;">Plataforma de Treinos & Consultoria</p>
-      </div>
-
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Entrar</button>
-        <button class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Cadastrar</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label>E-mail</label>
-          <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
-        </div>
-        <div class="form-group">
-          <label>Senha</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" required />
-        </div>
-        <button type="submit" class="btn-primary">Acessar Plataforma</button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label>Nome Completo</label>
-          <input type="text" id="regName" placeholder="Ex: Maria Souza" required />
-        </div>
-        <div class="form-group">
-          <label>E-mail</label>
-          <input type="email" id="regEmail" placeholder="seuemail@exemplo.com" required />
-        </div>
-        <div class="form-group">
-          <label>Modalidade</label>
-          <select id="regModality">
-            <option value="PERSONAL PRESENCIAL">Personal Presencial</option>
-            <option value="CONSULTORIA ONLINE">Consultoria Online</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Objetivo Principal</label>
-          <input type="text" id="regGoal" placeholder="Ex: Hipertrofia, Emagrecimento, Saúde..." required />
-        </div>
-        <div class="form-group">
-          <label>Criar Senha</label>
-          <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" minlength="4" required />
-        </div>
-        <button type="submit" class="btn-primary">Criar Cadastro</button>
-      </form>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-coach" onclick="switchTab('coach')">Área do Treinador</button>
+      <button class="tab-btn" id="tab-student" onclick="switchTab('student')">Visão do Aluno</button>
     </div>
 
-    <!-- TRAINER ADMIN VIEW -->
-    <div id="trainerView" class="hidden">
-      <div class="nav-tabs">
-        <button class="nav-btn active" id="trTabBuilder" onclick="switchTrainerTab('builder')">🏋️ Montar Treino</button>
-        <button class="nav-btn" id="trTabStudents" onclick="switchTrainerTab('students')">👥 Alunos & Aprovações</button>
-        <button class="nav-btn" id="trTabProfile" onclick="switchTrainerTab('profile')">🔒 Meu Perfil</button>
+    <!-- ÁREA DO TREINADOR -->
+    <div id="section-coach" class="section active">
+      <div class="card">
+        <label for="student-name">Nome do Aluno</label>
+        <input type="text" id="student-name" placeholder="Ex: Carlos Alberto" value="Aluno Exemplo" />
       </div>
 
-      <!-- TAB 1: WORKOUT BUILDER -->
-      <div id="trainerBuilderSection">
-        <div class="card">
-          <div class="card-title">
-            <span>1. Seleção de Aluno & Divisão de Treino</span>
-          </div>
+      <div id="workouts-container"></div>
 
-          <div class="form-group">
-            <label>Escolha o Aluno Ativo</label>
-            <select id="builderStudentSelect" onchange="loadStudentWorkoutIntoBuilder()"></select>
-          </div>
-
-          <div class="form-group">
-            <label>Quantidade de Treinos (Divisão)</label>
-            <div class="split-selector" id="splitSelector">
-              <div class="split-option active" data-split="1" onclick="setWorkoutSplit(1)">
-                Apenas A
-                <small>Treino Único</small>
-              </div>
-              <div class="split-option" data-split="2" onclick="setWorkoutSplit(2)">
-                A - B
-                <small>2 Treinos</small>
-              </div>
-              <div class="split-option" data-split="3" onclick="setWorkoutSplit(3)">
-                A - B - C
-                <small>3 Treinos</small>
-              </div>
-              <div class="split-option" data-split="4" onclick="setWorkoutSplit(4)">
-                A - B - C - D
-                <small>4 Treinos</small>
-              </div>
-              <div class="split-option" data-split="5" onclick="setWorkoutSplit(5)">
-                A - B - C - D - E
-                <small>5 Treinos</small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dynamic Letter Tabs -->
-          <div class="workout-letter-tabs" id="workoutLetterTabs"></div>
-
-          <div class="form-group">
-            <label id="workoutFocusLabel">Foco / Grupo Muscular do Treino A</label>
-            <input type="text" id="workoutFocusInput" placeholder="Ex: Inferiores Completo / Quadríceps e Glúteos" onchange="updateCurrentFocus()" />
-          </div>
-        </div>
-
-        <!-- Add Exercise Card -->
-        <div class="card">
-          <div class="card-title">
-            <span id="addExerciseCardTitle">2. Adicionar Exercício ao Treino A</span>
-          </div>
-
-          <div class="builder-grid">
-            <div class="form-group">
-              <label>Grupo Muscular</label>
-              <select id="muscleGroupSelect" onchange="populateExerciseDropdown()">
-                <option value="Todos">Todos os Grupos</option>
-                <option value="Peito">Peito</option>
-                <option value="Costas">Costas</option>
-                <option value="Pernas & Glúteos">Pernas & Glúteos</option>
-                <option value="Ombros">Ombros</option>
-                <option value="Bíceps & Tríceps">Bíceps & Tríceps</option>
-                <option value="Abdômen & Cardio">Abdômen & Cardio</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label>Selecione o Exercício (com Vídeo)</label>
-              <select id="exerciseSelect" onchange="onExerciseSelected()"></select>
-            </div>
-          </div>
-
-          <div class="form-group" id="customExerciseGroup" class="hidden">
-            <label>Nome do Exercício Personalizado</label>
-            <input type="text" id="customExerciseName" placeholder="Digite o nome do exercício" />
-          </div>
-
-          <div class="form-group">
-            <label>Link do Vídeo de Execução (YouTube - preenchido automaticamente ao escolher)</label>
-            <input type="url" id="exerciseVideoUrl" placeholder="https://www.youtube.com/watch?v=..." oninput="previewSelectedVideo()" />
-          </div>
-
-          <!-- Live Video Preview -->
-          <div class="video-preview-box" id="builderVideoPreview">
-            <div class="video-header">
-              <span>▶ Demonstração da Execução</span>
-              <span id="previewExerciseLabel" style="color:var(--text-muted); font-weight:400;"></span>
-            </div>
-            <div class="video-frame-wrapper">
-              <iframe id="builderVideoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-
-          <div class="sets-row" style="margin-top:14px;">
-            <div class="form-group">
-              <label>Séries</label>
-              <input type="text" id="exSets" value="4" placeholder="Ex: 4" />
-            </div>
-            <div class="form-group">
-              <label>Repetições</label>
-              <input type="text" id="exReps" value="10 a 12" placeholder="Ex: 10-12" />
-            </div>
-            <div class="form-group">
-              <label>Descanso</label>
-              <input type="text" id="exRest" value="60s" placeholder="Ex: 60s" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Observações Técnicas / Cadência (Opcional)</label>
-            <input type="text" id="exNotes" placeholder="Ex: Segurar 2 segundos na descida, drop-set na última..." />
-          </div>
-
-          <button type="button" class="btn-secondary" style="width:100%; border-color:var(--gold); color:var(--gold);" onclick="addExerciseToCurrentWorkout()">
-            + Adicionar Exercício na Lista
-          </button>
-        </div>
-
-        <!-- Current Workout Exercises List -->
-        <div class="card">
-          <div class="card-title">
-            <span id="currentListTitle">Exercícios do Treino A</span>
-            <span class="badge badge-gold" id="exerciseCountBadge">0 exercícios</span>
-          </div>
-          <div id="builderExerciseList"></div>
-
-          <button type="button" class="btn-primary" style="margin-top:14px;" onclick="saveWorkoutPlan()">
-            💾 Salvar e Liberar Planilha para o Aluno
-          </button>
-        </div>
+      <div class="add-workout-box" onclick="addWorkoutBlock()">
+        + Adicionar treino
       </div>
 
-      <!-- TAB 2: STUDENTS & APPROVALS -->
-      <div id="trainerStudentsSection" class="hidden">
-        <div class="card">
-          <div class="card-title">Solicitações Pendentes</div>
-          <div id="pendingStudentsList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Alunos Ativos</div>
-          <div id="activeStudentsList"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: PROFILE & PASSWORD -->
-      <div id="trainerProfileSection" class="hidden">
-        <div class="card">
-          <div class="card-title">Dados da Treinadora</div>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
-            E-mail Administrativo: <strong style="color:var(--text-main);">oliveira.personal26@gmail.com</strong>
-          </p>
-          <form onsubmit="handleChangePassword(event)">
-            <div class="form-group">
-              <label>Senha Atual</label>
-              <input type="password" id="trOldPass" required />
-            </div>
-            <div class="form-group">
-              <label>Nova Senha</label>
-              <input type="password" id="trNewPass" minlength="4" required />
-            </div>
-            <button type="submit" class="btn-primary">Atualizar Senha</button>
-          </form>
-        </div>
-      </div>
+      <button class="btn-save" onclick="saveAndPreview()">Salvar Planilha e Ver como Aluno</button>
     </div>
 
-    <!-- STUDENT VIEW -->
-    <div id="studentView" class="hidden">
-      <div class="nav-tabs">
-        <button class="nav-btn active" id="stTabWorkout" onclick="switchStudentTab('workout')">📋 Minha Planilha</button>
-        <button class="nav-btn" id="stTabProfile" onclick="switchStudentTab('profile')">👤 Meu Perfil</button>
-      </div>
-
-      <!-- STUDENT WORKOUT TAB -->
-      <div id="studentWorkoutSection">
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2 id="stWelcomeName" style="font-size:1.25rem;">Olá!</h2>
-            <p id="stGoalText" style="color:var(--text-muted); font-size:0.85rem; margin-top:3px;">Objetivo: -</p>
-          </div>
-          <span class="badge badge-blue" id="stModalityBadge">PERSONAL PRESENCIAL</span>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Minha Planilha de Treinos</div>
-          <div id="studentWorkoutContent"></div>
-        </div>
-      </div>
-
-      <!-- STUDENT PROFILE TAB -->
-      <div id="studentProfileSection" class="hidden">
-        <div class="card">
-          <div class="card-title">Meus Dados & Segurança</div>
-          <div class="form-group">
-            <label>Nome</label>
-            <input type="text" id="stProfileName" disabled />
-          </div>
-          <div class="form-group">
-            <label>E-mail</label>
-            <input type="email" id="stProfileEmail" disabled />
-          </div>
-          <hr style="border:0; border-top:1px solid var(--border); margin:18px 0;" />
-          <h4 style="color:var(--gold); font-size:0.95rem; margin-bottom:12px;">Alterar Senha de Acesso</h4>
-          <form onsubmit="handleChangePassword(event)">
-            <div class="form-group">
-              <label>Senha Atual</label>
-              <input type="password" id="stOldPass" required />
-            </div>
-            <div class="form-group">
-              <label>Nova Senha</label>
-              <input type="password" id="stNewPass" minlength="4" required />
-            </div>
-            <button type="submit" class="btn-primary">Salvar Nova Senha</button>
-          </form>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Video Modal for Watching Exercises -->
-  <div id="videoModal" class="modal-backdrop hidden" onclick="closeVideoModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="modalVideoTitle" style="color:var(--gold); font-size:1rem;">Execução do Exercício</h3>
-        <button class="btn-sm btn-reject" onclick="closeVideoModal()">Fechar ✕</button>
-      </div>
-      <div class="video-frame-wrapper">
-        <iframe id="modalVideoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
+    <!-- VISÃO DO ALUNO -->
+    <div id="section-student" class="section">
+      <div id="student-view-content"></div>
     </div>
   </div>
+
+  <div class="toast" id="toast">Treino salvo com sucesso!</div>
 
   <script>
-    const ADMIN_EMAIL = "oliveira.personal26@gmail.com";
-    const LETTERS = ["A", "B", "C", "D", "E"];
-
-    // Curated Exercise Library with YouTube Demonstration Videos
-    const EXERCISE_DB = [
-      // Peito
-      { name: "Supino Reto com Barra", group: "Peito", video: "https://www.youtube.com/watch?v=sqOw2Y6uDWQ" },
-      { name: "Supino Inclinado com Halteres", group: "Peito", video: "https://www.youtube.com/watch?v=8iPEnn-ltC8" },
-      { name: "Crucifixo na Máquina (Peck Deck)", group: "Peito", video: "https://www.youtube.com/watch?v=Z57CtFmRMxA" },
-      { name: "Cross Over Polia Alta", group: "Peito", video: "https://www.youtube.com/watch?v=taI4XduLpTk" },
-      { name: "Flexão de Braços", group: "Peito", video: "https://www.youtube.com/watch?v=IODxDxX7oi4" },
-      // Costas
-      { name: "Puxada Frontal Aberta na Polia", group: "Costas", video: "https://www.youtube.com/watch?v=CAwf7n6Luuc" },
-      { name: "Remada Curvada com Barra", group: "Costas", video: "https://www.youtube.com/watch?v=FWJR5Ve8bnQ" },
-      { name: "Remada Baixa na Polia (Triângulo)", group: "Costas", video: "https://www.youtube.com/watch?v=GZbfZ033f74" },
-      { name: "Remada Unilateral com Halter (Serrote)", group: "Costas", video: "https://www.youtube.com/watch?v=pYcpY20QaE8" },
-      { name: "Pulldown na Polia Alta", group: "Costas", video: "https://www.youtube.com/watch?v=AjFeed260-8" },
-      // Pernas & Glúteos
-      { name: "Agachamento Livre com Barra", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=ultWZbUMPL8" },
-      { name: "Leg Press 45°", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=IZxyjW7MPJQ" },
-      { name: "Cadeira Extensora", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=YyvSfVjQeL0" },
-      { name: "Mesa Flexora", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=1Tq3QdYUuHs" },
-      { name: "Cadeira Flexora", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=Orxowest56U" },
-      { name: "Elevação Pélvica com Barra", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=SEdqd1n0cvg" },
-      { name: "Stiff com Barra / Halteres", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=1uDiW5--rAE" },
-      { name: "Afundo / Passada com Halteres", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=D7KaRcUTQeE" },
-      { name: "Cadeira Abdutora", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=G_8LItOiZ0Q" },
-      { name: "Panturrilha em Pé na Máquina", group: "Pernas & Glúteos", video: "https://www.youtube.com/watch?v=-M4-G8p8fmc" },
-      // Ombros
-      { name: "Desenvolvimento com Halteres", group: "Ombros", video: "https://www.youtube.com/watch?v=qEwKCR5JCog" },
-      { name: "Elevação Lateral com Halteres", group: "Ombros", video: "https://www.youtube.com/watch?v=3VcKaXpzqRo" },
-      { name: "Elevação Frontal com Anilha / Halter", group: "Ombros", video: "https://www.youtube.com/watch?v=-t7fuZ0KhDA" },
-      { name: "Crucifixo Inverso na Máquina", group: "Ombros", video: "https://www.youtube.com/watch?v=5YK4bgzXDp0" },
-      // Bíceps & Tríceps
-      { name: "Rosca Direta com Barra", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=kwG2ipFRgfo" },
-      { name: "Rosca Alternada com Halteres", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=sAq_ocpRh_I" },
-      { name: "Rosca Martelo com Halteres", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=zC3nLlEvin4" },
-      { name: "Tríceps Pulley com Corda", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=vB5OHsJ3EME" },
-      { name: "Tríceps Testa com Barra W", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=d_KZxkY_0cM" },
-      { name: "Tríceps Francês com Halter", group: "Bíceps & Tríceps", video: "https://www.youtube.com/watch?v=-Vyt2QdsR7E" },
-      // Abdômen & Cardio
-      { name: "Abdominal Supra no Solo", group: "Abdômen & Cardio", video: "https://www.youtube.com/watch?v=Xyd_fa5zoEU" },
-      { name: "Abdominal Infra Elevação de Pernas", group: "Abdômen & Cardio", video: "https://www.youtube.com/watch?v=l4kQd9eWclE" },
-      { name: "Prancha Isométrica", group: "Abdômen & Cardio", video: "https://www.youtube.com/watch?v=pSHjTRCQxIw" }
+    const EXERCISES = [
+      { id: "agachamento", name: "Agachamento Livre", char: "Chaves", type: "squat" },
+      { id: "supino", name: "Supino Reto", char: "Quico", type: "bench" },
+      { id: "rosca", name: "Rosca Direta Bíceps", char: "Seu Madruga", type: "curl" },
+      { id: "levantamento", name: "Levantamento Terra", char: "Sr. Barriga", type: "deadlift" },
+      { id: "desenvolvimento", name: "Desenvolvimento Ombros", char: "Chiquinha", type: "press" },
+      { id: "remada", name: "Remada Curvada", char: "Professor Girafales", type: "row" }
     ];
 
-    // State
-    let users = JSON.parse(localStorage.getItem("ksp_users")) || [
+    let workouts = [
       {
-        name: "Karina Silva",
-        email: ADMIN_EMAIL,
-        password: "admin",
-        role: "trainer",
-        approved: true
+        id: Date.now(),
+        title: "Segunda-feira",
+        exercises: [
+          { exerciseId: "agachamento", sets: "4", reps: "10-12", rest: "60s", obs: "Manter postura firme" },
+          { exerciseId: "rosca", sets: "3", reps: "12", rest: "45s", obs: "Sem balançar o tronco" }
+        ]
       }
     ];
 
-    let workouts = JSON.parse(localStorage.getItem("ksp_workouts")) || {};
-    let currentUser = JSON.parse(localStorage.getItem("ksp_session")) || null;
+    function getChavesAnimationSVG(exerciseId) {
+      const ex = EXERCISES.find(e => e.id === exerciseId) || EXERCISES[0];
 
-    // Builder temporary state
-    let currentSplitCount = 1; // 1 = A, 2 = AB, ..., 5 = ABCDE
-    let activeLetter = "A";
-    let draftPlan = createEmptyPlan(1);
+      if (ex.type === "squat") {
+        // CHAVES fazendo Agachamento Livre perto do Barril
+        return `
+          <div class="anim-stage">
+            <div class="anim-caption">Chaves • ${ex.name}</div>
+            <svg viewBox="0 0 320 175">
+              <!-- Barril do Chaves no canto -->
+              <rect x="28" y="95" width="44" height="55" rx="6" fill="#8b5a2b" stroke="#4a2e12" stroke-width="2"/>
+              <line x1="28" y1="108" x2="72" y2="108" stroke="#334155" stroke-width="3"/>
+              <line x1="28" y1="136" x2="72" y2="136" stroke="#334155" stroke-width="3"/>
 
-    function createEmptyPlan(splitCount) {
-      const days = {};
-      for (let i = 0; i < splitCount; i++) {
-        days[LETTERS[i]] = { focus: "", exercises: [] };
-      }
-      return { splitCount, days };
-    }
+              <!-- Pernas fixas no chão -->
+              <line x1="150" y1="120" x2="142" y2="152" stroke="#5c4033" stroke-width="7" stroke-linecap="round"/>
+              <line x1="170" y1="120" x2="178" y2="152" stroke="#5c4033" stroke-width="7" stroke-linecap="round"/>
+              <!-- Sapatos -->
+              <ellipse cx="139" cy="154" rx="8" ry="4" fill="#3f2a1d"/>
+              <ellipse cx="181" cy="154" rx="8" ry="4" fill="#3f2a1d"/>
 
-    function saveUsers() {
-      localStorage.setItem("ksp_users", JSON.stringify(users));
-    }
-
-    function saveAllWorkouts() {
-      localStorage.setItem("ksp_workouts", JSON.stringify(workouts));
-    }
-
-    // YouTube Embed Helper
-    function getYouTubeEmbedUrl(url) {
-      if (!url) return "";
-      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/;
-      const match = url.match(regExp);
-      if (match && match[2].length === 11) {
-        return `https://www.youtube.com/embed/${match[2]}?rel=0`;
-      }
-      return "";
-    }
-
-    // Init
-    window.onload = function () {
-      populateExerciseDropdown();
-      if (currentUser) {
-        renderApp();
-      }
-    };
-
-    // Auth Logic
-    function switchAuthTab(tab) {
-      document.getElementById("tabLoginBtn").classList.toggle("active", tab === "login");
-      document.getElementById("tabRegisterBtn").classList.toggle("active", tab === "register");
-      document.getElementById("loginForm").classList.toggle("hidden", tab !== "login");
-      document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("loginPassword").value;
-
-      if (email === ADMIN_EMAIL) {
-        let admin = users.find(u => u.email === ADMIN_EMAIL);
-        if (!admin) {
-          admin = { name: "Karina Silva", email: ADMIN_EMAIL, password: pass, role: "trainer", approved: true };
-          users.push(admin);
-          saveUsers();
-        }
-        currentUser = admin;
-        localStorage.setItem("ksp_session", JSON.stringify(currentUser));
-        renderApp();
-        return;
+              <!-- Tronco, Cabeça com Gorro Verde e Barra animando -->
+              <g class="anim-squat">
+                <!-- Camisa listrada do Chaves -->
+                <rect x="145" y="72" width="30" height="36" rx="6" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+                <line x1="146" y1="82" x2="174" y2="82" stroke="#78350f" stroke-width="3"/>
+                <line x1="146" y1="92" x2="174" y2="92" stroke="#15803d" stroke-width="3"/>
+                <line x1="146" y1="101" x2="174" y2="101" stroke="#78350f" stroke-width="3"/>
+                <!-- Suspensório -->
+                <line x1="152" y1="72" x2="152" y2="108" stroke="#dc2626" stroke-width="3"/>
+                <!-- Cabeça -->
+                <circle cx="160" cy="54" r="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                <!-- Sardas -->
+                <circle cx="154" cy="56" r="1" fill="#9a3412"/>
+                <circle cx="166" cy="56" r="1" fill="#9a3412"/>
+                <!-- Gorro verde do Chaves com abas -->
+                <path d="M145 50 Q160 32 175 50 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+                <rect x="143" y="48" width="6" height="14" rx="2" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+                <rect x="171" y="48" width="6" height="14" rx="2" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+                <rect x="160" y="45" width="16" height="4" rx="2" fill="#15803d"/>
+                <!-- Barra nas costas -->
+                <line x1="105" y1="74" x2="215" y2="74" stroke="#334155" stroke-width="4"/>
+                <rect x="100" y="62" width="8" height="24" rx="2" fill="#0f172a"/>
+                <rect x="212" y="62" width="8" height="24" rx="2" fill="#0f172a"/>
+              </g>
+            </svg>
+          </div>`;
       }
 
-      const found = users.find(u => u.email === email && u.password === pass);
-      if (!found) {
-        alert("E-mail ou senha incorretos.");
-        return;
+      if (ex.type === "bench") {
+        // QUICO fazendo Supino Reto
+        return `
+          <div class="anim-stage">
+            <div class="anim-caption">Quico • ${ex.name}</div>
+            <svg viewBox="0 0 320 175">
+              <!-- Banco de Supino -->
+              <rect x="95" y="122" width="130" height="10" rx="4" fill="#1e293b"/>
+              <rect x="115" y="132" width="8" height="24" fill="#475569"/>
+              <rect x="195" y="132" width="8" height="24" fill="#475569"/>
+
+              <!-- Corpo do Quico deitado (terno marinheiro preto + gravata vermelha) -->
+              <rect x="115" y="110" width="85" height="12" rx="5" fill="#0f172a"/>
+              <polygon points="150,110 162,106 162,114" fill="#ef4444"/>
+              <!-- Cabeça do Quico com bochechas e boné de marinheiro -->
+              <circle cx="102" cy="110" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="102" cy="114" r="6" fill="#fdba74"/>
+              <path d="M88 106 L96 95 L110 98 L108 108 Z" fill="#1d4ed8"/>
+              <rect x="86" y="105" width="10" height="3" fill="#0f172a"/>
+
+              <!-- Braços e Barra subindo/descendo -->
+              <g class="anim-bench">
+                <line x1="145" y1="110" x2="145" y2="75" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+                <line x1="175" y1="110" x2="175" y2="75" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+                <line x1="110" y1="75" x2="210" y2="75" stroke="#334155" stroke-width="4"/>
+                <rect x="106" y="62" width="8" height="26" rx="2" fill="#ef4444"/>
+                <rect x="206" y="62" width="8" height="26" rx="2" fill="#ef4444"/>
+              </g>
+            </svg>
+          </div>`;
       }
 
-      currentUser = found;
-      localStorage.setItem("ksp_session", JSON.stringify(currentUser));
-      renderApp();
-    }
+      if (ex.type === "curl") {
+        // SEU MADRUGA fazendo Rosca Direta
+        return `
+          <div class="anim-stage">
+            <div class="anim-caption">Seu Madruga • ${ex.name}</div>
+            <svg viewBox="0 0 320 175">
+              <!-- Calça jeans azul -->
+              <rect x="150" y="106" width="18" height="46" rx="4" fill="#2563eb"/>
+              <ellipse cx="162" cy="153" rx="10" ry="4" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
+              <!-- Camiseta preta -->
+              <rect x="148" y="68" width="22" height="40" rx="5" fill="#18181b"/>
+              <!-- Cabeça magra com bigode e chapeuzinho azul -->
+              <circle cx="159" cy="50" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+              <rect x="155" y="54" width="11" height="3" fill="#3f3f46"/>
+              <ellipse cx="159" cy="39" rx="18" ry="4" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+              <path d="M148 39 L151 29 L167 29 L170 39 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
 
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const modality = document.getElementById("regModality").value;
-      const goal = document.getElementById("regGoal").value.trim();
-      const password = document.getElementById("regPassword").value;
+              <!-- Braço superior fixo -->
+              <line x1="158" y1="74" x2="155" y2="92" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
 
-      if (users.some(u => u.email === email)) {
-        alert("Este e-mail já está cadastrado. Faça login.");
-        switchAuthTab("login");
-        return;
+              <!-- Antebraço e Halter articulando no cotovelo (155, 92) -->
+              <g class="anim-curl">
+                <line x1="155" y1="92" x2="184" y2="92" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+                <rect x="180" y="83" width="8" height="18" rx="2" fill="#0f172a"/>
+              </g>
+            </svg>
+          </div>`;
       }
 
-      const isTrainer = email === ADMIN_EMAIL;
-      const newUser = {
-        name,
-        email,
-        password,
-        modality,
-        goal,
-        role: isTrainer ? "trainer" : "student",
-        approved: isTrainer ? true : false
-      };
+      if (ex.type === "deadlift") {
+        // SR. BARRIGA fazendo Levantamento Terra
+        return `
+          <div class="anim-stage">
+            <div class="anim-caption">Sr. Barriga • ${ex.name}</div>
+            <svg viewBox="0 0 320 175">
+              <!-- Pernas -->
+              <line x1="148" y1="122" x2="144" y2="152" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+              <line x1="172" y1="122" x2="176" y2="152" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
 
-      users.push(newUser);
-      saveUsers();
-      currentUser = newUser;
-      localStorage.setItem("ksp_session", JSON.stringify(currentUser));
-      renderApp();
-    }
-
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem("ksp_session");
-      document.getElementById("appHeader").classList.add("hidden");
-      document.getElementById("trainerView").classList.add("hidden");
-      document.getElementById("studentView").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-    }
-
-    function renderApp() {
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("appHeader").classList.remove("hidden");
-
-      if (currentUser.email === ADMIN_EMAIL || currentUser.role === "trainer") {
-        document.getElementById("headerSubtitle").textContent = "Painel Administrativo • Treinadora";
-        document.getElementById("trainerView").classList.remove("hidden");
-        document.getElementById("studentView").classList.add("hidden");
-        refreshTrainerDashboard();
-      } else {
-        document.getElementById("headerSubtitle").textContent = `Aluno(a): ${currentUser.name}`;
-        document.getElementById("trainerView").classList.add("hidden");
-        document.getElementById("studentView").classList.remove("hidden");
-        renderStudentDashboard();
+              <!-- Corpo robusto e barra -->
+              <g class="anim-deadlift">
+                <ellipse cx="160" cy="95" rx="26" ry="26" fill="#1e293b"/>
+                <polygon points="154,72 166,72 160,92" fill="#f8fafc"/>
+                <line x1="160" y1="74" x2="160" y2="90" stroke="#dc2626" stroke-width="3"/>
+                <!-- Cabeça + Óculos -->
+                <circle cx="160" cy="54" r="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+                <circle cx="155" cy="53" r="4" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="165" cy="53" r="4" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                <!-- Barra pesada -->
+                <line x1="100" y1="115" x2="220" y2="115" stroke="#334155" stroke-width="4"/>
+                <circle cx="105" cy="115" r="14" fill="#0f172a"/>
+                <circle cx="215" cy="115" r="14" fill="#0f172a"/>
+              </g>
+            </svg>
+          </div>`;
       }
+
+      if (ex.type === "press") {
+        // CHIQUINHA fazendo Desenvolvimento de Ombros
+        return `
+          <div class="anim-stage">
+            <div class="anim-caption">Chiquinha • ${ex.name}</div>
+            <svg viewBox="0 0 320 175">
+              <!-- Pernas -->
+              <line x1="152" y1="115" x2="150" y2="152" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+              <line x1="168" y1="115" x2="170" y2="152" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+              <!-- Vestido verde + Casaquinho vermelho -->
+              <polygon points="145,115 175,115 168,75 152,75" fill="#16a34a"/>
+              <rect x="148" y="75" width="24" height="22" rx="4" fill="#dc2626"/>
+              <!-- Cabeça + Maria-chiquinhas + Óculos -->
+              <circle cx="160" cy="57" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="144" cy="48" r="5" fill="#451a03"/>
+              <circle cx="176" cy="52" r="5" fill="#451a03"/>
+              <circle cx="155" cy="57" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+              <circle cx="165" cy="57" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+
+              <!-- Halteres subindo acima da cabeça -->
+              <g class="anim-press">
+                <line x1="145" y1="80" x2="136" y2="54" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+                <line x1="175" y1="80" x2="184" y2="54" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+                <rect x="128" y="48" width="16" height="7" rx="2" fill="#0f172a"/>
+                <rect x="176" y="48" width="16" height="7" rx="2" fill="#0f172a"/>
+              </g>
+            </svg>
+          </div>`;
+      }
+
+      // PROFESSOR GIRAFALES fazendo Remada Curvada
+      return `
+        <div class="anim-stage">
+          <div class="anim-caption">Prof. Girafales • ${ex.name}</div>
+          <svg viewBox="0 0 320 175">
+            <!-- Pernas longas -->
+            <line x1="145" y1="105" x2="140" y2="152" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+            <line x1="162" y1="105" x2="165" y2="152" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+            <!-- Tronco inclinado de terno -->
+            <line x1="150" y1="105" x2="185" y2="75" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+            <!-- Cabeça + Cartola -->
+            <circle cx="196" cy="64" r="12" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+            <rect x="184" y="51" width="24" height="3" fill="#0f172a"/>
+            <rect x="188" y="36" width="16" height="15" fill="#0f172a"/>
+            <!-- Braço puxando o halter -->
+            <g class="anim-row">
+              <line x1="180" y1="80" x2="180" y2="115" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+              <rect x="170" y="112" width="20" height="8" rx="2" fill="#0f172a"/>
+            </g>
+          </svg>
+        </div>`;
     }
 
-    // Trainer Navigation
-    function switchTrainerTab(tab) {
-      document.getElementById("trTabBuilder").classList.toggle("active", tab === "builder");
-      document.getElementById("trTabStudents").classList.toggle("active", tab === "students");
-      document.getElementById("trTabProfile").classList.toggle("active", tab === "profile");
+    function renderWorkouts() {
+      const container = document.getElementById("workouts-container");
+      container.innerHTML = "";
 
-      document.getElementById("trainerBuilderSection").classList.toggle("hidden", tab !== "builder");
-      document.getElementById("trainerStudentsSection").classList.toggle("hidden", tab !== "students");
-      document.getElementById("trainerProfileSection").classList.toggle("hidden", tab !== "profile");
-    }
+      workouts.forEach((workout, wIndex) => {
+        const card = document.createElement("div");
+        card.className = "card";
 
-    function refreshTrainerDashboard() {
-      const students = users.filter(u => u.email !== ADMIN_EMAIL);
-      const pending = students.filter(u => !u.approved);
-      const active = students.filter(u => u.approved);
+        let exercisesHTML = "";
+        workout.exercises.forEach((ex, eIndex) => {
+          const options = EXERCISES.map(item =>
+            `<option value="${item.id}" ${item.id === ex.exerciseId ? "selected" : ""}>${item.name} (${item.char})</option>`
+          ).join("");
 
-      // Pending List
-      const pendingEl = document.getElementById("pendingStudentsList");
-      if (pending.length === 0) {
-        pendingEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Nenhuma solicitação pendente no momento.</p>`;
-      } else {
-        pendingEl.innerHTML = pending.map(s => `
-          <div class="student-row">
-            <div>
-              <strong>${s.name}</strong>
-              <div style="font-size:0.8rem; color:var(--text-muted);">${s.email} • ${s.modality}</div>
-              <div style="font-size:0.78rem; color:var(--gold);">Objetivo: ${s.goal || "-"}</div>
+          exercisesHTML += `
+            <div class="exercise-item">
+              <div class="exercise-top">
+                <span class="badge">Exercício #${eIndex + 1}</span>
+                ${workout.exercises.length > 1 ? `<button class="btn-remove" onclick="removeExercise(${wIndex}, ${eIndex})">Remover</button>` : ""}
+              </div>
+
+              <div class="field-stack">
+                <div>
+                  <label>Exercício</label>
+                  <select onchange="updateExercise(${wIndex}, ${eIndex}, 'exerciseId', this.value)">
+                    ${options}
+                  </select>
+                </div>
+
+                ${getChavesAnimationSVG(ex.exerciseId)}
+
+                <div class="metrics-row">
+                  <div>
+                    <label>Séries</label>
+                    <input type="text" value="${ex.sets}" placeholder="4" oninput="updateExercise(${wIndex}, ${eIndex}, 'sets', this.value)" />
+                  </div>
+                  <div>
+                    <label>Repetições</label>
+                    <input type="text" value="${ex.reps}" placeholder="10-12" oninput="updateExercise(${wIndex}, ${eIndex}, 'reps', this.value)" />
+                  </div>
+                  <div>
+                    <label>Descanso</label>
+                    <input type="text" value="${ex.rest}" placeholder="60s" oninput="updateExercise(${wIndex}, ${eIndex}, 'rest', this.value)" />
+                  </div>
+                </div>
+
+                <div>
+                  <label>Observações</label>
+                  <input type="text" value="${ex.obs}" placeholder="Ex: Cadência controlada" oninput="updateExercise(${wIndex}, ${eIndex}, 'obs', this.value)" />
+                </div>
+              </div>
             </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn-sm btn-approve" onclick="approveStudent('${s.email}')">Aprovar</button>
-              <button class="btn-sm btn-reject" onclick="rejectStudent('${s.email}')">Recusar</button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div style="flex: 1;">
+              <label>Nome do Treino</label>
+              <input
+                type="text"
+                class="workout-title-input"
+                placeholder="Ex: Segunda-feira"
+                value="${workout.title}"
+                oninput="updateWorkoutTitle(${wIndex}, this.value)"
+              />
             </div>
+            ${workouts.length > 1 ? `<button class="btn-remove" style="margin-top: 18px;" onclick="removeWorkout(${wIndex})">Excluir treino</button>` : ""}
           </div>
-        `).join("");
-      }
 
-      // Active List
-      const activeEl = document.getElementById("activeStudentsList");
-      if (active.length === 0) {
-        activeEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum aluno ativo ainda.</p>`;
-      } else {
-        activeEl.innerHTML = active.map(s => `
-          <div class="student-row">
-            <div>
-              <strong>${s.name}</strong>
-              <div style="font-size:0.8rem; color:var(--text-muted);">${s.modality} • Objetivo: ${s.goal || "-"}</div>
-            </div>
-            <button class="btn-sm btn-secondary" onclick="selectStudentForWorkout('${s.email}')">Montar Treino</button>
-          </div>
-        `).join("");
-      }
+          ${exercisesHTML}
 
-      // Populate Student Dropdown in Builder
-      const select = document.getElementById("builderStudentSelect");
-      if (active.length === 0) {
-        select.innerHTML = `<option value="">Nenhum aluno aprovado disponível</option>`;
-      } else {
-        const prev = select.value;
-        select.innerHTML = active.map(s => `<option value="${s.email}">${s.name} (${s.modality})</option>`).join("");
-        if (prev && active.some(s => s.email === prev)) {
-          select.value = prev;
-        }
-        loadStudentWorkoutIntoBuilder();
-      }
-    }
+          <button class="btn-add-exercise" onclick="addExercise(${wIndex})">
+            + Adicionar exercício neste treino
+          </button>
+        `;
 
-    function approveStudent(email) {
-      const idx = users.findIndex(u => u.email === email);
-      if (idx !== -1) {
-        users[idx].approved = true;
-        saveUsers();
-        refreshTrainerDashboard();
-      }
-    }
-
-    function rejectStudent(email) {
-      users = users.filter(u => u.email !== email);
-      saveUsers();
-      refreshTrainerDashboard();
-    }
-
-    function selectStudentForWorkout(email) {
-      switchTrainerTab("builder");
-      document.getElementById("builderStudentSelect").value = email;
-      loadStudentWorkoutIntoBuilder();
-    }
-
-    // Workout Builder Logic
-    function loadStudentWorkoutIntoBuilder() {
-      const studentEmail = document.getElementById("builderStudentSelect").value;
-      if (!studentEmail) return;
-
-      if (workouts[studentEmail]) {
-        draftPlan = JSON.parse(JSON.stringify(workouts[studentEmail]));
-        currentSplitCount = draftPlan.splitCount || 1;
-      } else {
-        currentSplitCount = 1;
-        draftPlan = createEmptyPlan(1);
-      }
-
-      activeLetter = "A";
-      updateSplitUI();
-      renderLetterTabs();
-      renderCurrentLetterWorkspace();
-    }
-
-    function setWorkoutSplit(count) {
-      currentSplitCount = count;
-      draftPlan.splitCount = count;
-
-      // Ensure days up to count exist
-      for (let i = 0; i < count; i++) {
-        const letter = LETTERS[i];
-        if (!draftPlan.days[letter]) {
-          draftPlan.days[letter] = { focus: "", exercises: [] };
-        }
-      }
-
-      // If activeLetter is out of range, reset to A
-      if (LETTERS.indexOf(activeLetter) >= count) {
-        activeLetter = "A";
-      }
-
-      updateSplitUI();
-      renderLetterTabs();
-      renderCurrentLetterWorkspace();
-    }
-
-    function updateSplitUI() {
-      document.querySelectorAll(".split-option").forEach(el => {
-        el.classList.toggle("active", Number(el.dataset.split) === currentSplitCount);
+        container.appendChild(card);
       });
     }
 
-    function renderLetterTabs() {
-      const container = document.getElementById("workoutLetterTabs");
-      let html = "";
-      for (let i = 0; i < currentSplitCount; i++) {
-        const letter = LETTERS[i];
-        const count = (draftPlan.days[letter]?.exercises || []).length;
-        html += `
-          <button type="button" class="letter-pill ${activeLetter === letter ? 'active' : ''}" onclick="switchWorkoutLetter('${letter}')">
-            Treino ${letter}
-            <span class="letter-count">${count}</span>
-          </button>
-        `;
+    function updateWorkoutTitle(wIndex, value) {
+      workouts[wIndex].title = value;
+    }
+
+    function addWorkoutBlock() {
+      workouts.push({
+        id: Date.now(),
+        title: "",
+        exercises: [
+          { exerciseId: "supino", sets: "3", reps: "10-12", rest: "60s", obs: "" }
+        ]
+      });
+      renderWorkouts();
+    }
+
+    function removeWorkout(wIndex) {
+      workouts.splice(wIndex, 1);
+      renderWorkouts();
+    }
+
+    function addExercise(wIndex) {
+      workouts[wIndex].exercises.push({
+        exerciseId: "agachamento",
+        sets: "3",
+        reps: "12",
+        rest: "60s",
+        obs: ""
+      });
+      renderWorkouts();
+    }
+
+    function removeExercise(wIndex, eIndex) {
+      workouts[wIndex].exercises.splice(eIndex, 1);
+      renderWorkouts();
+    }
+
+    function updateExercise(wIndex, eIndex, field, value) {
+      workouts[wIndex].exercises[eIndex][field] = value;
+      if (field === "exerciseId") {
+        renderWorkouts();
       }
+    }
+
+    function renderStudentView() {
+      const studentName = document.getElementById("student-name").value.trim() || "Aluno";
+      const container = document.getElementById("student-view-content");
+
+      let html = `
+        <div class="card">
+          <div style="font-size: 0.85rem; color: var(--muted);">Planilha de Treino</div>
+          <div style="font-size: 1.25rem; font-weight: 800; color: var(--text);">${studentName}</div>
+        </div>
+      `;
+
+      workouts.forEach((workout, idx) => {
+        const title = workout.title.trim() || `Treino ${idx + 1}`;
+        let exList = "";
+
+        workout.exercises.forEach((ex) => {
+          const exInfo = EXERCISES.find(e => e.id === ex.exerciseId) || EXERCISES[0];
+          exList += `
+            <div class="student-ex-card">
+              <div class="student-ex-name">${exInfo.name}</div>
+              <div class="student-ex-meta">${ex.sets} séries × ${ex.reps} reps • Descanso: ${ex.rest}</div>
+              ${ex.obs ? `<div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 6px;">Obs: ${ex.obs}</div>` : ""}
+              ${getChavesAnimationSVG(ex.exerciseId)}
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="student-workout-card">
+            <div class="student-workout-title">${title}</div>
+            ${exList}
+          </div>
+        `;
+      });
+
       container.innerHTML = html;
     }
 
-    function switchWorkoutLetter(letter) {
-      activeLetter = letter;
-      renderLetterTabs();
-      renderCurrentLetterWorkspace();
-    }
+    function switchTab(tab) {
+      document.getElementById("tab-coach").classList.toggle("active", tab === "coach");
+      document.getElementById("tab-student").classList.toggle("active", tab === "student");
+      document.getElementById("section-coach").classList.toggle("active", tab === "coach");
+      document.getElementById("section-student").classList.toggle("active", tab === "student");
 
-    function renderCurrentLetterWorkspace() {
-      const dayData = draftPlan.days[activeLetter] || { focus: "", exercises: [] };
-
-      document.getElementById("workoutFocusLabel").textContent = `Foco / Grupo Muscular do Treino ${activeLetter}`;
-      document.getElementById("workoutFocusInput").value = dayData.focus || "";
-      document.getElementById("addExerciseCardTitle").textContent = `2. Adicionar Exercício ao Treino ${activeLetter}`;
-      document.getElementById("currentListTitle").textContent = `Exercícios do Treino ${activeLetter}`;
-
-      const listEl = document.getElementById("builderExerciseList");
-      const exercises = dayData.exercises || [];
-      document.getElementById("exerciseCountBadge").textContent = `${exercises.length} exercício${exercises.length === 1 ? '' : 's'}`;
-
-      if (exercises.length === 0) {
-        listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; padding:10px 0;">Nenhum exercício adicionado no Treino ${activeLetter} ainda.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = exercises.map((ex, idx) => `
-        <div class="exercise-item">
-          <div class="exercise-info">
-            <h4>${idx + 1}. ${ex.name}</h4>
-            <div class="exercise-meta">
-              <span>${ex.sets} séries</span>
-              <span>${ex.reps} reps</span>
-              <span>Descanso: ${ex.rest}</span>
-            </div>
-            ${ex.notes ? `<div class="exercise-notes">Obs: ${ex.notes}</div>` : ""}
-          </div>
-          <div class="exercise-actions">
-            ${ex.video ? `<button type="button" class="btn-video-watch" onclick="openVideoModal('${ex.name.replace(/'/g, "\'")}', '${ex.video}')">▶ Ver Vídeo</button>` : ""}
-            <button type="button" class="btn-sm btn-reject" onclick="removeExercise(${idx})">Remover</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function updateCurrentFocus() {
-      if (!draftPlan.days[activeLetter]) {
-        draftPlan.days[activeLetter] = { focus: "", exercises: [] };
-      }
-      draftPlan.days[activeLetter].focus = document.getElementById("workoutFocusInput").value.trim();
-    }
-
-    // Exercise Selection & Auto Video Preview
-    function populateExerciseDropdown() {
-      const group = document.getElementById("muscleGroupSelect").value;
-      const select = document.getElementById("exerciseSelect");
-
-      const filtered = group === "Todos"
-        ? EXERCISE_DB
-        : EXERCISE_DB.filter(item => item.group === group);
-
-      let optionsHtml = `<option value="">-- Selecione um exercício --</option>`;
-      filtered.forEach(item => {
-        optionsHtml += `<option value="${item.name}" data-video="${item.video}">${item.name} (${item.group})</option>`;
-      });
-      optionsHtml += `<option value="__CUSTOM__">+ Outro Exercício (Digitar nome)</option>`;
-
-      select.innerHTML = optionsHtml;
-      onExerciseSelected();
-    }
-
-    function onExerciseSelected() {
-      const select = document.getElementById("exerciseSelect");
-      const selectedOption = select.options[select.selectedIndex];
-      const val = select.value;
-
-      const customGroup = document.getElementById("customExerciseGroup");
-      const videoInput = document.getElementById("exerciseVideoUrl");
-
-      if (val === "__CUSTOM__") {
-        customGroup.classList.remove("hidden");
-        videoInput.value = "";
-        previewSelectedVideo();
-      } else {
-        customGroup.classList.add("hidden");
-        const videoUrl = selectedOption ? (selectedOption.getAttribute("data-video") || "") : "";
-        videoInput.value = videoUrl;
-        previewSelectedVideo(val);
+      if (tab === "student") {
+        renderStudentView();
       }
     }
 
-    function previewSelectedVideo(exerciseName) {
-      const url = document.getElementById("exerciseVideoUrl").value.trim();
-      const embedUrl = getYouTubeEmbedUrl(url);
-      const previewBox = document.getElementById("builderVideoPreview");
-      const iframe = document.getElementById("builderVideoIframe");
-      const label = document.getElementById("previewExerciseLabel");
-
-      if (embedUrl) {
-        iframe.src = embedUrl;
-        label.textContent = exerciseName || "";
-        previewBox.classList.add("visible");
-      } else {
-        iframe.src = "";
-        previewBox.classList.remove("visible");
-      }
+    function saveAndPreview() {
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2400);
+      switchTab("student");
     }
 
-    function addExerciseToCurrentWorkout() {
-      const select = document.getElementById("exerciseSelect");
-      let name = select.value;
-
-      if (!name) {
-        alert("Selecione um exercício na lista.");
-        return;
-      }
-
-      if (name === "__CUSTOM__") {
-        name = document.getElementById("customExerciseName").value.trim();
-        if (!name) {
-          alert("Digite o nome do exercício personalizado.");
-          return;
-        }
-      }
-
-      const sets = document.getElementById("exSets").value.trim() || "3";
-      const reps = document.getElementById("exReps").value.trim() || "12";
-      const rest = document.getElementById("exRest").value.trim() || "60s";
-      const notes = document.getElementById("exNotes").value.trim();
-      const video = document.getElementById("exerciseVideoUrl").value.trim();
-
-      if (!draftPlan.days[activeLetter]) {
-        draftPlan.days[activeLetter] = { focus: "", exercises: [] };
-      }
-
-      draftPlan.days[activeLetter].exercises.push({ name, sets, reps, rest, notes, video });
-
-      // Reset inputs
-      document.getElementById("exNotes").value = "";
-      document.getElementById("customExerciseName").value = "";
-      select.value = "";
-      previewSelectedVideo();
-
-      renderLetterTabs();
-      renderCurrentLetterWorkspace();
-    }
-
-    function removeExercise(index) {
-      draftPlan.days[activeLetter].exercises.splice(index, 1);
-      renderLetterTabs();
-      renderCurrentLetterWorkspace();
-    }
-
-    function saveWorkoutPlan() {
-      const studentEmail = document.getElementById("builderStudentSelect").value;
-      if (!studentEmail) {
-        alert("Selecione um aluno ativo antes de salvar.");
-        return;
-      }
-
-      updateCurrentFocus();
-
-      // Clean unused letters beyond currentSplitCount
-      const cleanPlan = {
-        splitCount: currentSplitCount,
-        updatedAt: new Date().toLocaleDateString("pt-BR"),
-        days: {}
-      };
-
-      for (let i = 0; i < currentSplitCount; i++) {
-        const letter = LETTERS[i];
-        cleanPlan.days[letter] = draftPlan.days[letter] || { focus: "", exercises: [] };
-      }
-
-      workouts[studentEmail] = cleanPlan;
-      saveAllWorkouts();
-      alert("Planilha de treinos salva e liberada para o aluno com sucesso!");
-    }
-
-    // Student View Logic
-    function switchStudentTab(tab) {
-      document.getElementById("stTabWorkout").classList.toggle("active", tab === "workout");
-      document.getElementById("stTabProfile").classList.toggle("active", tab === "profile");
-      document.getElementById("studentWorkoutSection").classList.toggle("hidden", tab !== "workout");
-      document.getElementById("studentProfileSection").classList.toggle("hidden", tab !== "profile");
-    }
-
-    let studentSelectedLetter = "A";
-
-    function renderStudentDashboard() {
-      // Refresh user from storage
-      const freshUser = users.find(u => u.email === currentUser.email) || currentUser;
-      currentUser = freshUser;
-
-      document.getElementById("stWelcomeName").textContent = `Olá, ${currentUser.name}!`;
-      document.getElementById("stGoalText").textContent = `Objetivo: ${currentUser.goal || "Condicionamento"}`;
-      document.getElementById("stModalityBadge").textContent = currentUser.modality || "PERSONAL PRESENCIAL";
-
-      document.getElementById("stProfileName").value = currentUser.name;
-      document.getElementById("stProfileEmail").value = currentUser.email;
-
-      const contentEl = document.getElementById("studentWorkoutContent");
-
-      if (!currentUser.approved) {
-        contentEl.innerHTML = `
-          <div class="alert-box">
-            Seu cadastro está em análise. Assim que a treinadora aprovar e liberar sua planilha, seus treinos aparecerão aqui automaticamente.
-          </div>
-        `;
-        return;
-      }
-
-      const plan = workouts[currentUser.email];
-      if (!plan || !plan.days) {
-        contentEl.innerHTML = `
-          <div class="alert-box">
-            Seu cadastro foi aprovado! A treinadora está montando sua planilha de treinos. Assim que ela salvar, seus exercícios aparecerão aqui automaticamente.
-          </div>
-        `;
-        return;
-      }
-
-      const availableLetters = LETTERS.slice(0, plan.splitCount || 1);
-      if (!availableLetters.includes(studentSelectedLetter)) {
-        studentSelectedLetter = availableLetters[0];
-      }
-
-      let tabsHtml = `<div class="workout-letter-tabs" style="margin-top:0;">`;
-      availableLetters.forEach(letter => {
-        tabsHtml += `
-          <button type="button" class="letter-pill ${studentSelectedLetter === letter ? 'active' : ''}" onclick="selectStudentWorkoutLetter('${letter}')">
-            Treino ${letter}
-          </button>
-        `;
-      });
-      tabsHtml += `</div>`;
-
-      const currentDay = plan.days[studentSelectedLetter] || { focus: "", exercises: [] };
-      let bodyHtml = tabsHtml;
-
-      if (currentDay.focus) {
-        bodyHtml += `<p style="color:var(--gold); font-weight:600; font-size:0.9rem; margin-bottom:12px;">Foco: ${currentDay.focus}</p>`;
-      }
-
-      if (!currentDay.exercises || currentDay.exercises.length === 0) {
-        bodyHtml += `<p style="color:var(--text-muted); font-size:0.88rem;">Nenhum exercício cadastrado neste treino.</p>`;
-      } else {
-        bodyHtml += currentDay.exercises.map((ex, idx) => `
-          <div class="exercise-item">
-            <div class="exercise-info">
-              <h4>${idx + 1}. ${ex.name}</h4>
-              <div class="exercise-meta">
-                <span>${ex.sets} séries</span>
-                <span>${ex.reps} reps</span>
-                <span>Descanso: ${ex.rest}</span>
-              </div>
-              ${ex.notes ? `<div class="exercise-notes">Obs: ${ex.notes}</div>` : ""}
-            </div>
-            <div class="exercise-actions">
-              ${ex.video ? `<button type="button" class="btn-video-watch" onclick="openVideoModal('${ex.name.replace(/'/g, "\'")}', '${ex.video}')">▶ Ver Execução</button>` : ""}
-            </div>
-          </div>
-        `).join("");
-      }
-
-      contentEl.innerHTML = bodyHtml;
-    }
-
-    function selectStudentWorkoutLetter(letter) {
-      studentSelectedLetter = letter;
-      renderStudentDashboard();
-    }
-
-    // Video Modal
-    function openVideoModal(title, url) {
-      const embedUrl = getYouTubeEmbedUrl(url);
-      if (!embedUrl) {
-        window.open(url, "_blank");
-        return;
-      }
-      document.getElementById("modalVideoTitle").textContent = title;
-      document.getElementById("modalVideoIframe").src = embedUrl;
-      document.getElementById("videoModal").classList.remove("hidden");
-    }
-
-    function closeVideoModal() {
-      document.getElementById("modalVideoIframe").src = "";
-      document.getElementById("videoModal").classList.add("hidden");
-    }
-
-    // Password Change
-    function handleChangePassword(e) {
-      e.preventDefault();
-      const isTrainer = currentUser.email === ADMIN_EMAIL || currentUser.role === "trainer";
-      const oldPass = document.getElementById(isTrainer ? "trOldPass" : "stOldPass").value;
-      const newPass = document.getElementById(isTrainer ? "trNewPass" : "stNewPass").value;
-
-      if (oldPass !== currentUser.password) {
-        alert("A senha atual está incorreta.");
-        return;
-      }
-
-      const idx = users.findIndex(u => u.email === currentUser.email);
-      if (idx !== -1) {
-        users[idx].password = newPass;
-        currentUser.password = newPass;
-        saveUsers();
-        localStorage.setItem("ksp_session", JSON.stringify(currentUser));
-        alert("Senha alterada com sucesso!");
-        e.target.reset();
-      }
-    }
+    renderWorkouts();
   </script>
 </body>
 </html>
