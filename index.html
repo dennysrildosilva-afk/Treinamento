@@ -1,950 +1,1020 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Karina Silva Personal | Consultoria & Treinamento</title>
-    <style>
-        :root {
-            --bg-dark: #0f1115;
-            --card-dark: #181b21;
-            --card-hover: #21252e;
-            --primary: #d4af37;
-            --primary-hover: #b5952f;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #2d323e;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karina Silva Personal — Plataforma de Treinamento</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --surface-2: #222736;
+      --gold: #d4af37;
+      --gold-hover: #e5c352;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2e3446;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    .hidden { display: none !important; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+    /* Auth Screen */
+    .auth-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 440px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+    .brand { text-align: center; margin-bottom: 24px; }
+    .brand h1 { color: var(--gold); font-size: 1.5rem; letter-spacing: 1px; font-weight: 800; }
+    .brand p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+    .tab-btn { flex: 1; background: none; border: none; color: var(--muted); padding: 12px; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s; font-size: 0.95rem; }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
 
-        .hidden { display: none !important; }
-        .text-center { text-align: center; }
-        .mt-1 { margin-top: 0.5rem; }
-        .mt-2 { margin-top: 1rem; }
-        .mt-3 { margin-top: 1.5rem; }
-        .mb-1 { margin-bottom: 0.5rem; }
-        .mb-2 { margin-bottom: 1rem; }
-        .flex { display: flex; }
-        .items-center { align-items: center; }
-        .justify-between { justify-content: space-between; }
-        .gap-1 { gap: 0.5rem; }
-        .w-full { width: 100%; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    input, select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 0.95rem; outline: none; transition: 0.2s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
-        .btn {
-            padding: 0.75rem 1.25rem;
-            border-radius: 8px;
-            border: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-primary { background-color: var(--primary); color: #000; }
-        .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
-        .btn-outline { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
-        .btn-outline:hover:not(:disabled) { background-color: var(--card-hover); border-color: var(--primary); }
-        .btn-success { background-color: var(--success); color: #fff; }
-        .btn-danger { background-color: var(--danger); color: #fff; }
-        .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.85rem; }
+    .btn { width: 100%; background: var(--gold); color: #111; border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:hover { background: var(--gold-hover); }
+    .btn-sm { width: auto; padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #16a34a; }
 
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 0.85rem;
-            cursor: pointer;
-            text-decoration: underline;
-            padding: 0;
-        }
-        .link-btn:hover { color: var(--primary-hover); }
+    .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 16px; line-height: 1.45; }
+    .alert-error { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
+    .alert-success { background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.4); color: #86efac; }
+    .alert-warning { background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; }
 
-        .form-group { margin-bottom: 1rem; text-align: left; }
-        .form-group label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-muted); }
-        .form-control {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: #121419;
-            color: var(--text-main);
-            font-size: 1rem;
-        }
-        .form-control:focus { outline: none; border-color: var(--primary); }
+    /* App Header & Nav */
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 20px; position: sticky; top: 0; z-index: 20; }
+    .header-top { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .header-title h2 { color: var(--gold); font-size: 1.15rem; font-weight: 800; }
+    .header-title span { font-size: 0.82rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
 
-        .auth-wrapper {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-        .auth-card {
-            background-color: var(--card-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 2rem;
-            width: 100%;
-            max-width: 440px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-        .brand-logo {
-            font-size: 1.55rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            color: var(--primary);
-            margin-bottom: 0.25rem;
-        }
-        .brand-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-        .tabs { display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 1.5rem; }
-        .tab-btn {
-            flex: 1;
-            padding: 0.75rem;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-weight: 600;
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-        }
-        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .nav-bar { max-width: 1100px; margin: 14px auto 0; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .nav-item { background: var(--bg); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .nav-item.active { background: var(--gold); color: #111; border-color: var(--gold); }
 
-        .alert {
-            padding: 0.85rem 1rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            margin-bottom: 1rem;
-            line-height: 1.45;
-        }
-        .alert-error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-        .alert-success { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
-        .alert-warning { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; }
+    main { max-width: 1100px; width: 100%; margin: 24px auto; padding: 0 20px; flex: 1; }
 
-        .badge {
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-        .badge-pending { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
-        .badge-approved { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-        .badge-presencial { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-        .badge-consultoria { background: rgba(212, 175, 55, 0.2); color: var(--primary); }
+    /* Cards & Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .stat-card .label { color: var(--muted); font-size: 0.82rem; }
+    .stat-card .value { font-size: 1.7rem; font-weight: 800; color: var(--gold); margin-top: 4px; }
 
-        .navbar {
-            background-color: var(--card-dark);
-            border-bottom: 1px solid var(--border-color);
-            padding: 1rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-        .container { max-width: 1000px; margin: 0 auto; padding: 1.5rem; width: 100%; }
-        .card {
-            background-color: var(--card-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem;
-        }
-        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--primary); }
-        .list-item {
-            background-color: #121419;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 0.75rem;
-        }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--gold); }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            z-index: 50;
-        }
-        .modal-box {
-            background: var(--card-dark);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            width: 100%;
-            max-width: 550px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .loader {
-            border: 3px solid rgba(255,255,255,0.1);
-            border-top: 3px solid var(--primary);
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            animation: spin 0.8s linear infinite;
-            margin: 0 auto;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .badge-gold { background: rgba(212,175,55,0.16); color: var(--gold); border: 1px solid rgba(212,175,55,0.35); }
+    .badge-warning { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-success { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+
+    .list-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .list-info h4 { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .list-info p { font-size: 0.84rem; color: var(--muted); }
+    .list-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Workout Builder & Viewer */
+    .split-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .split-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .split-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .exercise-row { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .exercise-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 10px; align-items: center; }
+    @media (max-width: 720px) {
+      .exercise-grid { grid-template-columns: 1fr 1fr; }
+      .exercise-grid .full-mobile { grid-column: 1 / -1; }
+    }
+
+    .workout-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; }
+    .workout-check { width: 22px; height: 22px; accent-color: var(--gold); margin-top: 2px; cursor: pointer; }
+    .workout-details { flex: 1; }
+    .workout-details h4 { font-size: 1rem; color: var(--text); }
+    .workout-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.84rem; color: var(--gold); margin-top: 6px; font-weight: 600; }
+    .workout-obs { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+
+    .link-box { display: flex; gap: 8px; margin-top: 10px; }
+    .link-box input { flex: 1; font-size: 0.85rem; color: var(--muted); }
+
+    .text-link { background: none; border: none; color: var(--gold); font-size: 0.85rem; cursor: pointer; text-decoration: underline; }
+    .loader { text-align: center; padding: 40px; color: var(--muted); }
+  </style>
 </head>
 <body>
 
-    <!-- TELA DE CARREGAMENTO -->
-    <div id="loading-screen" class="auth-wrapper">
-        <div class="text-center">
-            <div class="loader mb-2"></div>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Conectando ao sistema...</p>
+  <!-- Loading -->
+  <div id="loadingView" class="auth-wrapper">
+    <div class="loader">Carregando plataforma Karina Silva Personal...</div>
+  </div>
+
+  <!-- Auth View -->
+  <div id="authView" class="auth-wrapper hidden">
+    <div class="auth-card">
+      <div class="brand">
+        <h1>KARINA SILVA PERSONAL</h1>
+        <p>Plataforma de Treinamento & Consultoria</p>
+      </div>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Entrar</button>
+        <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Sou Aluno (Cadastrar)</button>
+      </div>
+
+      <div id="authAlert" class="alert hidden"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="loginEmail" required placeholder="seuemail@exemplo.com" />
         </div>
-    </div>
-
-    <!-- TELA DE LOGIN E CADASTRO -->
-    <div id="auth-screen" class="auth-wrapper hidden">
-        <div class="auth-card">
-            <div class="text-center">
-                <div class="brand-logo">KARINA SILVA PERSONAL</div>
-                <div class="brand-sub">Plataforma de Treinamento & Consultoria</div>
-            </div>
-
-            <div class="tabs">
-                <button type="button" id="tab-login" class="tab-btn active" onclick="switchAuthTab('login')">Entrar</button>
-                <button type="button" id="tab-register" class="tab-btn" onclick="switchAuthTab('register')">Criar Conta</button>
-            </div>
-
-            <div id="auth-feedback" class="alert hidden"></div>
-
-            <!-- LOGIN -->
-            <form id="login-form">
-                <div class="form-group">
-                    <label>E-mail</label>
-                    <input type="email" id="login-email" class="form-control" placeholder="Digite seu e-mail" required>
-                </div>
-                <div class="form-group">
-                    <label>Senha</label>
-                    <input type="password" id="login-password" class="form-control" placeholder="Digite sua senha" required>
-                </div>
-                <div class="flex justify-between items-center mb-2">
-                    <span></span>
-                    <button type="button" class="link-btn" onclick="handleForgotPassword()">Esqueci minha senha</button>
-                </div>
-                <button type="submit" id="btn-login-submit" class="btn btn-primary w-full">Acessar Plataforma</button>
-            </form>
-
-            <!-- CADASTRO -->
-            <form id="register-form" class="hidden">
-                <div class="form-group">
-                    <label>Nome Completo</label>
-                    <input type="text" id="reg-name" class="form-control" placeholder="Seu nome e sobrenome" required>
-                </div>
-                <div class="form-group">
-                    <label>E-mail</label>
-                    <input type="email" id="reg-email" class="form-control" placeholder="seuemail@exemplo.com" required>
-                </div>
-                <div class="form-group">
-                    <label>WhatsApp / Telefone</label>
-                    <input type="tel" id="reg-phone" class="form-control" placeholder="(11) 99999-9999" required>
-                </div>
-                <div class="form-group">
-                    <label>Modalidade de Acompanhamento</label>
-                    <select id="reg-modality" class="form-control" required>
-                        <option value="Consultoria Online">Consultoria Online</option>
-                        <option value="Personal Presencial">Personal Presencial</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Objetivo Principal</label>
-                    <input type="text" id="reg-goal" class="form-control" placeholder="Ex: Hipertrofia, Emagrecimento, Saúde..." required>
-                </div>
-                <div class="form-group">
-                    <label>Crie uma Senha</label>
-                    <input type="password" id="reg-password" class="form-control" placeholder="Mínimo 6 caracteres" minlength="6" required>
-                </div>
-                <button type="submit" id="btn-reg-submit" class="btn btn-primary w-full mt-1">Concluir Cadastro</button>
-                <p class="text-center mt-2" style="font-size: 0.8rem; color: var(--text-muted);">
-                    Cadastros de alunos passam pela aprovação da treinadora antes da liberação dos treinos.
-                </p>
-            </form>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="loginPassword" required placeholder="Digite sua senha" />
         </div>
-    </div>
-
-    <!-- TELA DE AGUARDANDO APROVAÇÃO (ALUNO PENDENTE) -->
-    <div id="pending-screen" class="auth-wrapper hidden">
-        <div class="auth-card text-center">
-            <div class="brand-logo">KARINA SILVA PERSONAL</div>
-            <div class="mt-2 mb-2">
-                <span class="badge badge-pending" style="font-size: 0.85rem; padding: 0.4rem 1rem;">Cadastro em Análise</span>
-            </div>
-            <h3 class="mb-1" id="pending-student-name">Olá!</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
-                Seu cadastro foi enviado para a treinadora <strong>Karina Silva</strong> e está aguardando aceitação.
-            </p>
-            <div class="alert alert-warning mt-2" style="font-size: 0.85rem; text-align: left;">
-                Assim que seu perfil for aprovado, esta tela será atualizada automaticamente ou você poderá entrar normalmente com seu e-mail e senha.
-            </div>
-            <button onclick="handleLogout()" class="btn btn-outline w-full mt-2">Sair da Conta</button>
+        <div style="text-align: right; margin-bottom: 16px;">
+          <button type="button" class="text-link" onclick="handleResetPassword()">Esqueci minha senha</button>
         </div>
-    </div>
+        <button type="submit" class="btn">Acessar Plataforma</button>
+      </form>
 
-    <!-- PAINEL DO TREINADOR ADMIN -->
-    <div id="trainer-dashboard" class="hidden">
-        <nav class="navbar">
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="regName" required placeholder="Ex: João Silva" />
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="regEmail" required placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="form-group">
+          <label>WhatsApp (com DDD)</label>
+          <input type="tel" id="regPhone" required placeholder="(11) 99999-9999" />
+        </div>
+        <div class="form-group">
+          <label>Modalidade</label>
+          <select id="regModality" required>
+            <option value="Personal Presencial">Personal Presencial</option>
+            <option value="Consultoria Online">Consultoria Online</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Objetivo Principal</label>
+          <input type="text" id="regGoal" required placeholder="Ex: Hipertrofia, Emagrecimento, Condicionamento" />
+        </div>
+        <div class="form-group">
+          <label>Crie sua Senha (mínimo 6 caracteres)</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Crie uma senha" />
+        </div>
+        <button type="submit" class="btn">Enviar Cadastro para Aprovação</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="header-top">
+        <div class="header-title">
+          <h2>KARINA SILVA PERSONAL</h2>
+          <span id="headerSubtitle">Carregando...</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-sm btn-outline" onclick="handleLogout()">Sair</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav id="adminNav" class="nav-bar hidden">
+        <button class="nav-item active" id="navAdminDash" onclick="showAdminSection('dash')">Painel & Alunos</button>
+        <button class="nav-item" id="navAdminBuilder" onclick="showAdminSection('builder')">Montar Treino</button>
+        <button class="nav-item" id="navAdminProfile" onclick="showAdminSection('profile')">Meu Perfil & Segurança</button>
+      </nav>
+
+      <nav id="studentNav" class="nav-bar hidden">
+        <button class="nav-item active" id="navStudentWorkout" onclick="showStudentSection('workout')">Meus Treinos</button>
+        <button class="nav-item" id="navStudentProgress" onclick="showStudentSection('progress')">Minha Evolução</button>
+        <button class="nav-item" id="navStudentProfile" onclick="showStudentSection('profile')">Meu Perfil & Senha</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Pending Approval Screen (Student) -->
+      <section id="pendingSection" class="hidden">
+        <div class="card" style="max-width: 540px; margin: 30px auto; text-align: center;">
+          <span class="badge badge-warning" style="margin-bottom: 12px;">Cadastro em Análise</span>
+          <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Olá, <span id="pendingName"></span>!</h3>
+          <p style="color: var(--muted); line-height: 1.6; margin-bottom: 20px;">
+            Seu cadastro foi enviado com sucesso para a treinadora <strong>Karina Silva</strong>. Assim que sua solicitação for aprovada, seus treinos serão liberados automaticamente nesta tela.
+          </p>
+          <button class="btn btn-outline" onclick="location.reload()">Atualizar Status</button>
+        </div>
+      </section>
+
+      <!-- ADMIN: Dashboard & Students -->
+      <section id="adminDashSection" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">Solicitações Pendentes</div>
+            <div class="value" id="statPending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Alunos Ativos</div>
+            <div class="value" id="statActive">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Personal Presencial</div>
+            <div class="value" id="statPresencial">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Consultoria Online</div>
+            <div class="value" id="statOnline">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Link de Convite para Novos Alunos</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--muted);">Envie este link para seus alunos criarem a conta. Eles entrarão diretamente na fila de aprovação abaixo.</p>
+          <div class="link-box">
+            <input type="text" id="inviteLinkInput" readonly />
+            <button class="btn btn-sm" onclick="copyInviteLink()">Copiar Link</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Solicitações de Cadastro Pendentes</span>
+          </div>
+          <div id="pendingList">
+            <p style="color: var(--muted); font-size: 0.9rem;">Nenhuma solicitação pendente no momento.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Alunos Ativos</span>
+          </div>
+          <div id="activeStudentsList">
+            <p style="color: var(--muted); font-size: 0.9rem;">Nenhum aluno ativo ainda.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN: Workout Builder -->
+      <section id="adminBuilderSection" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Prescrição de Planilha de Treino</span>
+          </div>
+
+          <div class="form-group">
+            <label>Selecione o Aluno Ativo</label>
+            <select id="builderStudentSelect" onchange="loadStudentWorkoutForBuilder()">
+              <option value="">-- Escolha um aluno --</option>
+            </select>
+          </div>
+
+          <div id="builderWorkspace" class="hidden">
+            <div class="form-group">
+              <label>Divisão de Treino</label>
+              <div class="split-tabs">
+                <button type="button" class="split-btn active" onclick="selectBuilderSplit('Treino A', this)">Treino A</button>
+                <button type="button" class="split-btn" onclick="selectBuilderSplit('Treino B', this)">Treino B</button>
+                <button type="button" class="split-btn" onclick="selectBuilderSplit('Treino C', this)">Treino C</button>
+                <button type="button" class="split-btn" onclick="selectBuilderSplit('Treino D', this)">Treino D</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Foco Muscular / Título da Sessão (ex: Inferiores / Glúteos)</label>
+              <input type="text" id="builderSplitTitle" placeholder="Ex: Quadríceps e Panturrilha" />
+            </div>
+
+            <div id="exercisesContainer"></div>
+
+            <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="addExerciseRow()">+ Adicionar Exercício</button>
+              <button type="button" class="btn btn-sm" onclick="saveWorkoutSplit()">Salvar Planilha do Aluno</button>
+            </div>
+            <div id="builderFeedback" class="alert hidden" style="margin-top: 14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT: Workouts -->
+      <section id="studentWorkoutSection" class="hidden">
+        <div class="card">
+          <div class="card-header">
             <div>
-                <div class="brand-logo" style="font-size: 1.2rem; margin: 0;">KARINA SILVA PERSONAL</div>
-                <span style="font-size: 0.8rem; color: var(--text-muted);" id="trainer-nav-name">Painel Administrativo</span>
+              <h3 style="font-size: 1.2rem;">Olá, <span id="studentWelcomeName"></span>!</h3>
+              <p style="color: var(--muted); font-size: 0.86rem; margin-top: 4px;">Objetivo: <span id="studentGoalText"></span></p>
             </div>
-            <div class="flex items-center gap-1" style="flex-wrap: wrap;">
-                <button onclick="copyAppLink()" class="btn btn-outline btn-sm">Copiar Link Alunos</button>
-                <button onclick="openChangePasswordModal()" class="btn btn-outline btn-sm">Alterar Senha</button>
-                <button onclick="handleLogout()" class="btn btn-danger btn-sm">Sair</button>
-            </div>
-        </nav>
-
-        <div class="container">
-            <div id="trainer-toast" class="alert alert-success hidden"></div>
-
-            <!-- SOLICITAÇÕES PENDENTES -->
-            <div class="card mb-2">
-                <div class="flex items-center justify-between mb-1">
-                    <div class="card-title" style="margin: 0;">Solicitações de Cadastro Pendentes</div>
-                    <span class="badge badge-pending" id="pending-count">0 pendentes</span>
-                </div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                    Alunos que acabaram de criar conta pelo celular ou computador aparecem aqui em tempo real.
-                </p>
-                <div id="pending-students-list"></div>
-            </div>
-
-            <!-- ALUNOS ATIVOS -->
-            <div class="card">
-                <div class="flex items-center justify-between mb-1">
-                    <div class="card-title" style="margin: 0;">Alunos Aprovados</div>
-                    <span class="badge badge-approved" id="active-count">0 ativos</span>
-                </div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                    Clique em "Gerenciar Treinos" para montar ou editar a planilha do aluno.
-                </p>
-                <div id="active-students-list"></div>
-            </div>
+            <span class="badge badge-gold" id="studentModalityBadge"></span>
+          </div>
         </div>
-    </div>
 
-    <!-- PAINEL DO ALUNO APROVADO -->
-    <div id="student-dashboard" class="hidden">
-        <nav class="navbar">
-            <div>
-                <div class="brand-logo" style="font-size: 1.2rem; margin: 0;">KARINA SILVA PERSONAL</div>
-                <span style="font-size: 0.8rem; color: var(--text-muted);" id="student-nav-info">Área do Aluno</span>
-            </div>
-            <div class="flex items-center gap-1">
-                <button onclick="openChangePasswordModal()" class="btn btn-outline btn-sm">Alterar Senha</button>
-                <button onclick="handleLogout()" class="btn btn-outline btn-sm">Sair</button>
-            </div>
-        </nav>
-
-        <div class="container">
-            <div class="card mb-2">
-                <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 0.5rem;">
-                    <div>
-                        <h2 id="student-welcome" style="font-size: 1.3rem;">Bem-vindo(a)!</h2>
-                        <p id="student-goal-display" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;"></p>
-                    </div>
-                    <span id="student-modality-badge" class="badge badge-consultoria">Consultoria</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">Minha Planilha de Treinos</div>
-                <div id="student-workouts-container"></div>
-            </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Minha Planilha de Treinos</span>
+          </div>
+          <div class="split-tabs" id="studentSplitTabs"></div>
+          <div id="studentSplitHeader" style="margin-bottom: 14px;"></div>
+          <div id="studentExercisesList"></div>
         </div>
-    </div>
+      </section>
 
-    <!-- MODAL DE TREINOS (ADMIN) -->
-    <div id="workout-modal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <div class="flex items-center justify-between mb-2">
-                <h3 style="color: var(--primary);" id="modal-student-title">Prescrever Treino</h3>
-                <button onclick="closeWorkoutModal()" class="btn btn-outline btn-sm">Fechar</button>
+      <!-- STUDENT: Progress / Metrics -->
+      <section id="studentProgressSection" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Registrar Medidas & Peso</span>
+          </div>
+          <form onsubmit="saveStudentMetric(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+              <div class="form-group">
+                <label>Peso Atual (kg)</label>
+                <input type="number" step="0.1" id="metricWeight" required placeholder="Ex: 68.5" />
+              </div>
+              <div class="form-group">
+                <label>Cintura (cm) - opcional</label>
+                <input type="number" step="0.1" id="metricWaist" placeholder="Ex: 74" />
+              </div>
+              <div class="form-group">
+                <label>Quadril (cm) - opcional</label>
+                <input type="number" step="0.1" id="metricHip" placeholder="Ex: 102" />
+              </div>
             </div>
-            <input type="hidden" id="modal-student-uid">
-            
-            <form id="add-workout-form">
-                <div class="form-group">
-                    <label>Nome / Divisão do Treino</label>
-                    <input type="text" id="workout-title" class="form-control" placeholder="Ex: Treino A - Inferiores & Glúteos" required>
-                </div>
-                <div class="form-group">
-                    <label>Exercícios, Séries, Repetições e Intervalo</label>
-                    <textarea id="workout-exercises" class="form-control" rows="5" placeholder="Ex:&#10;1. Agachamento Livre - 4x10 (60s descanso)&#10;2. Leg Press 45 - 4x12&#10;3. Cadeira Extensora - 3x15" required></textarea>
-                </div>
-                <button type="submit" id="btn-save-workout" class="btn btn-primary w-full">Salvar Treino na Nuvem</button>
-            </form>
-
-            <div class="mt-3">
-                <h4 class="mb-1" style="font-size: 0.95rem; color: var(--text-muted);">Treinos ativos deste aluno:</h4>
-                <div id="modal-existing-workouts"></div>
-            </div>
+            <button type="submit" class="btn btn-sm">Salvar Registro de Evolução</button>
+          </form>
         </div>
-    </div>
 
-    <!-- MODAL DE ALTERAR SENHA -->
-    <div id="password-modal" class="modal-backdrop hidden">
-        <div class="modal-box" style="max-width: 420px;">
-            <div class="flex items-center justify-between mb-2">
-                <h3 style="color: var(--primary);">Alterar Minha Senha</h3>
-                <button onclick="closeChangePasswordModal()" class="btn btn-outline btn-sm">Fechar</button>
-            </div>
-            <div id="password-feedback" class="alert hidden"></div>
-            <form id="change-password-form">
-                <div class="form-group">
-                    <label>Nova Senha</label>
-                    <input type="password" id="new-password" class="form-control" placeholder="Mínimo 6 caracteres" minlength="6" required>
-                </div>
-                <div class="form-group">
-                    <label>Confirmar Nova Senha</label>
-                    <input type="password" id="confirm-new-password" class="form-control" placeholder="Repita a nova senha" minlength="6" required>
-                </div>
-                <button type="submit" id="btn-update-pwd" class="btn btn-primary w-full">Salvar Nova Senha</button>
-            </form>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Histórico de Evolução</span>
+          </div>
+          <div id="metricsHistoryList">
+            <p style="color: var(--muted); font-size: 0.9rem;">Nenhum registro salvo ainda.</p>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <!-- FIREBASE SDKs & LÓGICA DO SISTEMA -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { 
-            getAuth, 
-            createUserWithEmailAndPassword, 
-            signInWithEmailAndPassword, 
-            signOut, 
-            onAuthStateChanged,
-            updatePassword,
-            sendPasswordResetEmail
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { 
-            getFirestore, 
-            doc, 
-            setDoc, 
-            getDoc, 
-            updateDoc, 
-            collection, 
-            onSnapshot, 
-            query, 
-            orderBy 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      <!-- SHARED: Profile & Change Password -->
+      <section id="profileSection" class="hidden">
+        <div class="card" style="max-width: 560px;">
+          <div class="card-header">
+            <span class="card-title">Dados do Meu Perfil</span>
+          </div>
+          <div class="form-group">
+            <label>Nome Completo</label>
+            <input type="text" id="profName" />
+          </div>
+          <div class="form-group">
+            <label>E-mail de Acesso</label>
+            <input type="email" id="profEmail" disabled style="opacity: 0.7;" />
+          </div>
+          <div class="form-group" id="profPhoneGroup">
+            <label>WhatsApp</label>
+            <input type="tel" id="profPhone" />
+          </div>
+          <div class="form-group" id="profGoalGroup">
+            <label>Objetivo</label>
+            <input type="text" id="profGoal" />
+          </div>
+          <button type="button" class="btn btn-sm" onclick="updateProfileInfo()">Salvar Dados do Perfil</button>
+          <div id="profileInfoAlert" class="alert hidden" style="margin-top: 12px;"></div>
+        </div>
 
-        // =========================================================================
-        // CONFIGURAÇÃO DO PROJETO KARINAFIT & TREINADORA ADMIN
-        // =========================================================================
-        const TRAINER_ADMIN_EMAIL = "oliveira.personal26@gmail.com";
+        <div class="card" style="max-width: 560px;">
+          <div class="card-header">
+            <span class="card-title">Alterar Senha de Acesso</span>
+          </div>
+          <form onsubmit="changeUserPassword(event)">
+            <div class="form-group">
+              <label>Senha Atual</label>
+              <input type="password" id="currentPwd" required placeholder="Digite sua senha atual" />
+            </div>
+            <div class="form-group">
+              <label>Nova Senha (mínimo 6 caracteres)</label>
+              <input type="password" id="newPwd" required minlength="6" placeholder="Digite a nova senha" />
+            </div>
+            <div class="form-group">
+              <label>Confirmar Nova Senha</label>
+              <input type="password" id="confirmNewPwd" required minlength="6" placeholder="Repita a nova senha" />
+            </div>
+            <button type="submit" class="btn btn-sm">Atualizar Senha</button>
+          </form>
+          <div id="pwdAlert" class="alert hidden" style="margin-top: 12px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyB7D5yAFrvn_QGf_iCto9MTd326qJxht3Q",
-            authDomain: "karinafit-98014.firebaseapp.com",
-            projectId: "karinafit-98014",
-            storageBucket: "karinafit-98014.firebasestorage.app",
-            messagingSenderId: "690028679217",
-            appId: "1:690028679217:web:fdd1bbe029c98848ff0510",
-            measurementId: "G-9X6C8W1W1Z"
-        };
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      sendPasswordResetEmail,
+      updatePassword,
+      EmailAuthProvider,
+      reauthenticateWithCredential
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      query,
+      orderBy,
+      addDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    const firebaseConfig = {
+      apiKey: "AIzaSyB7D5yAFrvn_QGf_iCto9MTd326qJxht3Q",
+      authDomain: "karinafit-98014.firebaseapp.com",
+      projectId: "karinafit-98014",
+      storageBucket: "karinafit-98014.firebasestorage.app",
+      messagingSenderId: "690028679217",
+      appId: "1:690028679217:web:fdd1bbe029c98848ff0510"
+    };
 
-        let unsubscribeUsers = null;
-        let unsubscribeCurrentStudent = null;
-        let allStudentsCache = [];
+    const TRAINER_ADMIN_EMAIL = "oliveira.personal26@gmail.com";
 
-        function hideAllScreens() {
-            document.getElementById('loading-screen').classList.add('hidden');
-            document.getElementById('auth-screen').classList.add('hidden');
-            document.getElementById('pending-screen').classList.add('hidden');
-            document.getElementById('trainer-dashboard').classList.add('hidden');
-            document.getElementById('student-dashboard').classList.add('hidden');
-        }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-        // Alternar abas Login / Cadastro
-        window.switchAuthTab = function(tab) {
-            const tabLogin = document.getElementById('tab-login');
-            const tabRegister = document.getElementById('tab-register');
-            const formLogin = document.getElementById('login-form');
-            const formRegister = document.getElementById('register-form');
-            document.getElementById('auth-feedback').classList.add('hidden');
+    let currentUser = null;
+    let currentUserData = null;
+    let allUsers = [];
+    let selectedBuilderSplit = "Treino A";
+    let currentBuilderWorkouts = {};
+    let currentStudentWorkouts = {};
+    let selectedStudentSplit = "Treino A";
 
-            if (tab === 'login') {
-                tabLogin.classList.add('active');
-                tabRegister.classList.remove('active');
-                formLogin.classList.remove('hidden');
-                formRegister.classList.add('hidden');
-            } else {
-                tabRegister.classList.add('active');
-                tabLogin.classList.remove('active');
-                formRegister.classList.remove('hidden');
-                formLogin.classList.add('hidden');
-            }
-        };
+    // UI Helpers
+    window.switchAuthTab = (tab) => {
+      document.getElementById("authAlert").classList.add("hidden");
+      if (tab === "login") {
+        document.getElementById("tabLogin").classList.add("active");
+        document.getElementById("tabRegister").classList.remove("active");
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("registerForm").classList.add("hidden");
+      } else {
+        document.getElementById("tabRegister").classList.add("active");
+        document.getElementById("tabLogin").classList.remove("active");
+        document.getElementById("registerForm").classList.remove("hidden");
+        document.getElementById("loginForm").classList.add("hidden");
+      }
+    };
 
-        function showAuthFeedback(msg, type = 'error') {
-            const el = document.getElementById('auth-feedback');
-            el.textContent = msg;
-            el.className = `alert ${type === 'error' ? 'alert-error' : 'alert-success'}`;
-            el.classList.remove('hidden');
-        }
+    function showAuthAlert(msg, type = "error") {
+      const el = document.getElementById("authAlert");
+      el.textContent = msg;
+      el.className = `alert alert-${type}`;
+      el.classList.remove("hidden");
+    }
 
-        function translateFirebaseError(code) {
-            switch (code) {
-                case 'auth/email-already-in-use':
-                    return 'Este e-mail já está cadastrado. Clique na aba "Entrar".';
-                case 'auth/invalid-email':
-                    return 'O formato do e-mail digitado é inválido.';
-                case 'auth/weak-password':
-                    return 'A senha deve ter pelo menos 6 caracteres.';
-                case 'auth/invalid-credential':
-                case 'auth/user-not-found':
-                case 'auth/wrong-password':
-                    return 'E-mail ou senha incorretos.';
-                case 'auth/requires-recent-login':
-                    return 'Por segurança, saia da conta, entre novamente e tente alterar a senha.';
-                case 'auth/too-many-requests':
-                    return 'Muitas tentativas. Aguarde alguns instantes e tente novamente.';
-                default:
-                    return 'Erro ao processar solicitação (' + code + ').';
-            }
-        }
+    // Auth Actions
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pwd = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pwd);
+      } catch (err) {
+        showAuthAlert("E-mail ou senha incorretos. Verifique seus dados ou clique em 'Sou Aluno (Cadastrar)' se ainda não tiver conta.");
+      }
+    };
 
-        // RECUPERAR SENHA POR E-MAIL
-        window.handleForgotPassword = async function() {
-            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-            if (!emailInput) {
-                showAuthFeedback('Digite seu e-mail no campo acima e clique novamente em "Esqueci minha senha".', 'error');
-                return;
-            }
-            try {
-                await sendPasswordResetEmail(auth, emailInput);
-                showAuthFeedback('Um link para redefinir sua senha foi enviado para ' + emailInput + '. Verifique sua caixa de entrada e spam.', 'success');
-            } catch (err) {
-                showAuthFeedback(translateFirebaseError(err.code), 'error');
-            }
-        };
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const modality = document.getElementById("regModality").value;
+      const goal = document.getElementById("regGoal").value.trim();
+      const pwd = document.getElementById("regPassword").value;
 
-        // MODAL ALTERAR SENHA LOGADO
-        window.openChangePasswordModal = function() {
-            document.getElementById('password-feedback').classList.add('hidden');
-            document.getElementById('change-password-form').reset();
-            document.getElementById('password-modal').classList.remove('hidden');
-        };
-
-        window.closeChangePasswordModal = function() {
-            document.getElementById('password-modal').classList.add('hidden');
-        };
-
-        document.getElementById('change-password-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const newPwd = document.getElementById('new-password').value;
-            const confirmPwd = document.getElementById('confirm-new-password').value;
-            const feedback = document.getElementById('password-feedback');
-            const btn = document.getElementById('btn-update-pwd');
-
-            if (newPwd !== confirmPwd) {
-                feedback.textContent = 'As senhas digitadas não coincidem.';
-                feedback.className = 'alert alert-error';
-                feedback.classList.remove('hidden');
-                return;
-            }
-
-            btn.disabled = true;
-            btn.textContent = 'Atualizando...';
-
-            try {
-                await updatePassword(auth.currentUser, newPwd);
-                feedback.textContent = 'Senha alterada com sucesso!';
-                feedback.className = 'alert alert-success';
-                feedback.classList.remove('hidden');
-                document.getElementById('change-password-form').reset();
-                setTimeout(() => closeChangePasswordModal(), 1800);
-            } catch (err) {
-                feedback.textContent = translateFirebaseError(err.code);
-                feedback.className = 'alert alert-error';
-                feedback.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Salvar Nova Senha';
-            }
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pwd);
+        const isAdmin = email === TRAINER_ADMIN_EMAIL.toLowerCase();
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          name,
+          email,
+          phone,
+          modality: isAdmin ? "Treinadora Admin" : modality,
+          goal: isAdmin ? "Gestão de Alunos" : goal,
+          role: isAdmin ? "admin" : "student",
+          status: isAdmin ? "approved" : "pending",
+          createdAt: new Date().toISOString()
         });
-
-        // CADASTRO
-        document.getElementById('register-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('btn-reg-submit');
-            btn.disabled = true;
-            btn.textContent = 'Criando conta...';
-
-            const name = document.getElementById('reg-name').value.trim();
-            const email = document.getElementById('reg-email').value.trim().toLowerCase();
-            const phone = document.getElementById('reg-phone').value.trim();
-            const modality = document.getElementById('reg-modality').value;
-            const goal = document.getElementById('reg-goal').value.trim();
-            const password = document.getElementById('reg-password').value;
-
-            try {
-                const userCred = await createUserWithEmailAndPassword(auth, email, password);
-                const uid = userCred.user.uid;
-                const isAdmin = (email === TRAINER_ADMIN_EMAIL.trim().toLowerCase());
-
-                await setDoc(doc(db, "users", uid), {
-                    uid: uid,
-                    name: name,
-                    email: email,
-                    phone: phone,
-                    modality: isAdmin ? 'Administradora' : modality,
-                    goal: isAdmin ? 'Gestão de Alunos' : goal,
-                    role: isAdmin ? 'trainer' : 'student',
-                    status: isAdmin ? 'approved' : 'pending',
-                    createdAt: new Date().toISOString(),
-                    createdDateBR: new Date().toLocaleDateString('pt-BR'),
-                    workouts: []
-                });
-
-                document.getElementById('register-form').reset();
-            } catch (err) {
-                showAuthFeedback(translateFirebaseError(err.code), 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Concluir Cadastro';
-            }
-        });
-
-        // LOGIN
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('btn-login-submit');
-            btn.disabled = true;
-            btn.textContent = 'Entrando...';
-
-            const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-                document.getElementById('login-form').reset();
-            } catch (err) {
-                showAuthFeedback(translateFirebaseError(err.code), 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Acessar Plataforma';
-            }
-        });
-
-        // LOGOUT
-        window.handleLogout = async function() {
-            if (unsubscribeUsers) unsubscribeUsers();
-            if (unsubscribeCurrentStudent) unsubscribeCurrentStudent();
-            await signOut(auth);
-        };
-
-        // OBSERVADOR DE AUTENTICAÇÃO EM TEMPO REAL
-        onAuthStateChanged(auth, async (user) => {
-            if (unsubscribeUsers) unsubscribeUsers();
-            if (unsubscribeCurrentStudent) unsubscribeCurrentStudent();
-
-            if (!user) {
-                hideAllScreens();
-                document.getElementById('auth-screen').classList.remove('hidden');
-                return;
-            }
-
-            try {
-                const userDocRef = doc(db, "users", user.uid);
-                const userSnap = await getDoc(userDocRef);
-
-                const isAdminEmail = (user.email.toLowerCase() === TRAINER_ADMIN_EMAIL.trim().toLowerCase());
-                if (!userSnap.exists()) {
-                    await setDoc(userDocRef, {
-                        uid: user.uid,
-                        name: isAdminEmail ? 'Karina Silva' : 'Aluno',
-                        email: user.email.toLowerCase(),
-                        phone: '',
-                        modality: isAdminEmail ? 'Administradora' : 'Consultoria Online',
-                        goal: '',
-                        role: isAdminEmail ? 'trainer' : 'student',
-                        status: isAdminEmail ? 'approved' : 'pending',
-                        createdAt: new Date().toISOString(),
-                        createdDateBR: new Date().toLocaleDateString('pt-BR'),
-                        workouts: []
-                    });
-                }
-
-                const userData = (await getDoc(userDocRef)).data();
-
-                if (userData.role === 'trainer' || isAdminEmail) {
-                    hideAllScreens();
-                    document.getElementById('trainer-nav-name').textContent = `Treinadora: ${userData.name}`;
-                    document.getElementById('trainer-dashboard').classList.remove('hidden');
-                    listenToAllStudents();
-                } else {
-                    unsubscribeCurrentStudent = onSnapshot(userDocRef, (snap) => {
-                        if (!snap.exists()) {
-                            handleLogout();
-                            return;
-                        }
-                        const student = snap.data();
-                        hideAllScreens();
-
-                        if (student.status === 'pending') {
-                            document.getElementById('pending-student-name').textContent = `Olá, ${student.name}!`;
-                            document.getElementById('pending-screen').classList.remove('hidden');
-                        } else if (student.status === 'approved') {
-                            renderStudentView(student);
-                        } else {
-                            handleLogout();
-                            setTimeout(() => showAuthFeedback('Seu cadastro não foi aprovado pela treinadora.', 'error'), 300);
-                        }
-                    });
-                }
-            } catch (err) {
-                console.error(err);
-                hideAllScreens();
-                document.getElementById('auth-screen').classList.remove('hidden');
-                showAuthFeedback('Erro ao conectar com o banco de dados. Verifique se o Firestore está ativado no modo de teste.', 'error');
-            }
-        });
-
-        // ESCUTA TODOS OS ALUNOS PARA O PAINEL DA TREINADORA
-        function listenToAllStudents() {
-            const q = query(collection(db, "users"), orderBy("createdAt", "desc"));
-            unsubscribeUsers = onSnapshot(q, (snapshot) => {
-                allStudentsCache = [];
-                snapshot.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (data.role === 'student') {
-                        allStudentsCache.push(data);
-                    }
-                });
-                renderTrainerLists();
-
-                const openUid = document.getElementById('modal-student-uid').value;
-                if (!document.getElementById('workout-modal').classList.contains('hidden') && openUid) {
-                    const updatedStu = allStudentsCache.find(s => s.uid === openUid);
-                    if (updatedStu) renderModalWorkouts(updatedStu);
-                }
-            });
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          showAuthAlert("Este e-mail já está cadastrado. Volte na aba 'Entrar' e faça login.");
+        } else {
+          showAuthAlert("Não foi possível concluir o cadastro: " + err.message);
         }
+      }
+    };
 
-        function renderTrainerLists() {
-            const pending = allStudentsCache.filter(s => s.status === 'pending');
-            const approved = allStudentsCache.filter(s => s.status === 'approved');
+    window.handleResetPassword = async () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (!email) {
+        showAuthAlert("Digite seu e-mail no campo acima antes de clicar em 'Esqueci minha senha'.");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthAlert("Enviamos um link de redefinição de senha para " + email + ". Verifique sua caixa de entrada e spam.", "success");
+      } catch (err) {
+        showAuthAlert("Erro ao enviar e-mail de recuperação: " + err.message);
+      }
+    };
 
-            document.getElementById('pending-count').textContent = `${pending.length} pendente(s)`;
-            document.getElementById('active-count').textContent = `${approved.length} ativo(s)`;
+    window.handleLogout = async () => {
+      await signOut(auth);
+      location.reload();
+    };
 
-            const pendingList = document.getElementById('pending-students-list');
-            if (pending.length === 0) {
-                pendingList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Nenhuma solicitação pendente no momento.</p>`;
-            } else {
-                pendingList.innerHTML = pending.map(s => `
-                    <div class="list-item flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-                        <div>
-                            <div class="flex items-center gap-1">
-                                <strong>${s.name}</strong>
-                                <span class="badge ${s.modality === 'Personal Presencial' ? 'badge-presencial' : 'badge-consultoria'}">${s.modality}</span>
-                            </div>
-                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
-                                E-mail: ${s.email} | WhatsApp: ${s.phone || 'Não informado'}
-                            </div>
-                            <div style="font-size: 0.85rem; color: var(--text-main); margin-top: 0.2rem;">
-                                <strong>Objetivo:</strong> ${s.goal || '-'} <span style="color: var(--text-muted);">(${s.createdDateBR || ''})</span>
-                            </div>
-                        </div>
-                        <div class="flex gap-1">
-                            <button onclick="approveStudent('${s.uid}', '${s.name}')" class="btn btn-success btn-sm">Aceitar Aluno</button>
-                            <button onclick="rejectStudent('${s.uid}')" class="btn btn-danger btn-sm">Recusar</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
+    // Auth State Listener
+    onAuthStateChanged(auth, async (user) => {
+      document.getElementById("loadingView").classList.add("hidden");
+      if (!user) {
+        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+        return;
+      }
 
-            const activeList = document.getElementById('active-students-list');
-            if (approved.length === 0) {
-                activeList.innerHTML = `<p style="color: var(--text-muted); font-size: 0.9rem;">Nenhum aluno aprovado ainda.</p>`;
-            } else {
-                activeList.innerHTML = approved.map(s => `
-                    <div class="list-item flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem;">
-                        <div>
-                            <div class="flex items-center gap-1">
-                                <strong>${s.name}</strong>
-                                <span class="badge ${s.modality === 'Personal Presencial' ? 'badge-presencial' : 'badge-consultoria'}">${s.modality}</span>
-                            </div>
-                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
-                                ${s.email} • ${s.phone || ''} • Objetivo: ${s.goal || '-'}
-                            </div>
-                            <div style="font-size: 0.8rem; color: var(--primary); margin-top: 0.25rem;">
-                                ${s.workouts ? s.workouts.length : 0} treino(s) cadastrado(s)
-                            </div>
-                        </div>
-                        <div class="flex gap-1">
-                            <button onclick="openWorkoutModal('${s.uid}')" class="btn btn-primary btn-sm">Gerenciar Treinos</button>
-                            <button onclick="rejectStudent('${s.uid}')" class="btn btn-outline btn-sm">Remover</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
+      currentUser = user;
+      const userRef = doc(db, "users", user.uid);
+      let snap = await getDoc(userRef);
+
+      const isAdminEmail = (user.email || "").toLowerCase() === TRAINER_ADMIN_EMAIL.toLowerCase();
+
+      if (!snap.exists()) {
+        const defaultData = {
+          uid: user.uid,
+          name: isAdminEmail ? "Karina Silva" : (user.email.split("@")[0]),
+          email: user.email.toLowerCase(),
+          phone: "",
+          modality: isAdminEmail ? "Treinadora Admin" : "Consultoria Online",
+          goal: isAdminEmail ? "Gestão de Alunos" : "Condicionamento",
+          role: isAdminEmail ? "admin" : "student",
+          status: isAdminEmail ? "approved" : "pending",
+          createdAt: new Date().toISOString()
+        };
+        await setDoc(userRef, defaultData);
+        currentUserData = defaultData;
+      } else {
+        currentUserData = snap.data();
+        if (isAdminEmail && (currentUserData.role !== "admin" || currentUserData.status !== "approved")) {
+          await updateDoc(userRef, { role: "admin", status: "approved" });
+          currentUserData.role = "admin";
+          currentUserData.status = "approved";
         }
+      }
 
-        function showTrainerToast(msg) {
-            const toast = document.getElementById('trainer-toast');
-            toast.textContent = msg;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 4000);
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+
+      // Populate Profile Fields
+      document.getElementById("profName").value = currentUserData.name || "";
+      document.getElementById("profEmail").value = currentUserData.email || "";
+      document.getElementById("profPhone").value = currentUserData.phone || "";
+      document.getElementById("profGoal").value = currentUserData.goal || "";
+
+      if (currentUserData.role === "admin") {
+        initAdminView();
+      } else {
+        initStudentView();
+      }
+    });
+
+    // ================= ADMIN LOGIC =================
+    function initAdminView() {
+      document.getElementById("headerSubtitle").textContent = "Treinadora Administradora: " + currentUserData.name;
+      document.getElementById("adminNav").classList.remove("hidden");
+      document.getElementById("studentNav").classList.add("hidden");
+      document.getElementById("profPhoneGroup").classList.add("hidden");
+      document.getElementById("profGoalGroup").classList.add("hidden");
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      document.getElementById("inviteLinkInput").value = baseUrl;
+
+      showAdminSection("dash");
+
+      onSnapshot(collection(db, "users"), (snapshot) => {
+        allUsers = [];
+        snapshot.forEach((d) => allUsers.push(d.data()));
+        renderAdminLists();
+      });
+    }
+
+    window.showAdminSection = (sec) => {
+      ["pendingSection", "adminDashSection", "adminBuilderSection", "studentWorkoutSection", "studentProgressSection", "profileSection"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      ["navAdminDash", "navAdminBuilder", "navAdminProfile"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
+
+      if (sec === "dash") {
+        document.getElementById("adminDashSection").classList.remove("hidden");
+        document.getElementById("navAdminDash").classList.add("active");
+      } else if (sec === "builder") {
+        document.getElementById("adminBuilderSection").classList.remove("hidden");
+        document.getElementById("navAdminBuilder").classList.add("active");
+      } else if (sec === "profile") {
+        document.getElementById("profileSection").classList.remove("hidden");
+        document.getElementById("navAdminProfile").classList.add("active");
+      }
+    };
+
+    function renderAdminLists() {
+      const students = allUsers.filter(u => u.role !== "admin");
+      const pending = students.filter(u => u.status === "pending");
+      const active = students.filter(u => u.status === "approved");
+
+      document.getElementById("statPending").textContent = pending.length;
+      document.getElementById("statActive").textContent = active.length;
+      document.getElementById("statPresencial").textContent = active.filter(u => u.modality === "Personal Presencial").length;
+      document.getElementById("statOnline").textContent = active.filter(u => u.modality === "Consultoria Online").length;
+
+      // Render Pending
+      const pendingEl = document.getElementById("pendingList");
+      if (pending.length === 0) {
+        pendingEl.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Nenhuma solicitação pendente no momento.</p>`;
+      } else {
+        pendingEl.innerHTML = pending.map(u => `
+          <div class="list-item">
+            <div class="list-info">
+              <h4>${u.name} <span class="badge badge-warning">Pendente</span></h4>
+              <p>${u.email} • WhatsApp: ${u.phone || "Não informado"}</p>
+              <p>Modalidade: <strong>${u.modality}</strong> • Objetivo: ${u.goal}</p>
+            </div>
+            <div class="list-actions">
+              <button class="btn btn-sm btn-success" onclick="approveStudent('${u.uid}')">Aceitar Aluno</button>
+              <button class="btn btn-sm btn-danger" onclick="rejectStudent('${u.uid}')">Recusar</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Render Active
+      const activeEl = document.getElementById("activeStudentsList");
+      const selectEl = document.getElementById("builderStudentSelect");
+      const currentSelected = selectEl.value;
+
+      if (active.length === 0) {
+        activeEl.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Nenhum aluno ativo ainda.</p>`;
+        selectEl.innerHTML = `<option value="">-- Nenhum aluno ativo --</option>`;
+      } else {
+        activeEl.innerHTML = active.map(u => `
+          <div class="list-item">
+            <div class="list-info">
+              <h4>${u.name} <span class="badge badge-gold">${u.modality}</span></h4>
+              <p>${u.email} • WhatsApp: ${u.phone || "Não informado"} • Objetivo: ${u.goal}</p>
+            </div>
+            <div class="list-actions">
+              <button class="btn btn-sm" onclick="openBuilderForStudent('${u.uid}')">Montar / Editar Treino</button>
+              <button class="btn btn-sm btn-outline" onclick="suspendStudent('${u.uid}')">Bloquear</button>
+            </div>
+          </div>
+        `).join("");
+
+        selectEl.innerHTML = `<option value="">-- Escolha um aluno --</option>` + active.map(u =>
+          `<option value="${u.uid}" ${u.uid === currentSelected ? "selected" : ""}>${u.name} (${u.modality})</option>`
+        ).join("");
+      }
+    }
+
+    window.approveStudent = async (uid) => {
+      await updateDoc(doc(db, "users", uid), { status: "approved" });
+    };
+
+    window.suspendStudent = async (uid) => {
+      await updateDoc(doc(db, "users", uid), { status: "pending" });
+    };
+
+    window.rejectStudent = async (uid) => {
+      if (confirm("Deseja realmente recusar e remover esta solicitação?")) {
+        await deleteDoc(doc(db, "users", uid));
+      }
+    };
+
+    window.copyInviteLink = () => {
+      const inp = document.getElementById("inviteLinkInput");
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+      alert("Link copiado! Envie para seus alunos.");
+    };
+
+    // Builder Functions
+    window.openBuilderForStudent = (uid) => {
+      showAdminSection("builder");
+      document.getElementById("builderStudentSelect").value = uid;
+      loadStudentWorkoutForBuilder();
+    };
+
+    window.loadStudentWorkoutForBuilder = async () => {
+      const uid = document.getElementById("builderStudentSelect").value;
+      const ws = document.getElementById("builderWorkspace");
+      if (!uid) {
+        ws.classList.add("hidden");
+        return;
+      }
+      ws.classList.remove("hidden");
+      const wSnap = await getDoc(doc(db, "workouts", uid));
+      currentBuilderWorkouts = wSnap.exists() ? (wSnap.data().splits || {}) : {};
+      renderBuilderSplit();
+    };
+
+    window.selectBuilderSplit = (splitName, btn) => {
+      selectedBuilderSplit = splitName;
+      document.querySelectorAll("#builderWorkspace .split-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBuilderSplit();
+    };
+
+    function renderBuilderSplit() {
+      const splitData = currentBuilderWorkouts[selectedBuilderSplit] || { title: "", exercises: [] };
+      document.getElementById("builderSplitTitle").value = splitData.title || "";
+      const container = document.getElementById("exercisesContainer");
+      container.innerHTML = "";
+      if (splitData.exercises.length === 0) {
+        addExerciseRow();
+      } else {
+        splitData.exercises.forEach(ex => addExerciseRow(ex));
+      }
+    }
+
+    window.addExerciseRow = (ex = { name: "", sets: "", reps: "", rest: "", obs: "" }) => {
+      const container = document.getElementById("exercisesContainer");
+      const row = document.createElement("div");
+      row.className = "exercise-row";
+      row.innerHTML = `
+        <div class="exercise-grid">
+          <input type="text" class="ex-name full-mobile" placeholder="Nome do Exercício (ex: Agachamento Livre)" value="${ex.name || ""}" />
+          <input type="text" class="ex-sets" placeholder="Séries (ex: 4)" value="${ex.sets || ""}" />
+          <input type="text" class="ex-reps" placeholder="Reps (ex: 10-12)" value="${ex.reps || ""}" />
+          <input type="text" class="ex-rest" placeholder="Descanso (ex: 60s)" value="${ex.rest || ""}" />
+          <button type="button" class="btn btn-sm btn-danger" onclick="this.closest('.exercise-row').remove()">X</button>
+        </div>
+        <input type="text" class="ex-obs" style="margin-top: 8px;" placeholder="Observação técnica / cadência (opcional)" value="${ex.obs || ""}" />
+      `;
+      container.appendChild(row);
+    };
+
+    window.saveWorkoutSplit = async () => {
+      const uid = document.getElementById("builderStudentSelect").value;
+      if (!uid) return;
+
+      const title = document.getElementById("builderSplitTitle").value.trim();
+      const rows = document.querySelectorAll("#exercisesContainer .exercise-row");
+      const exercises = [];
+      rows.forEach(r => {
+        const name = r.querySelector(".ex-name").value.trim();
+        if (name) {
+          exercises.push({
+            name,
+            sets: r.querySelector(".ex-sets").value.trim() || "3",
+            reps: r.querySelector(".ex-reps").value.trim() || "12",
+            rest: r.querySelector(".ex-rest").value.trim() || "60s",
+            obs: r.querySelector(".ex-obs").value.trim()
+          });
         }
+      });
 
-        window.approveStudent = async function(uid, name) {
-            try {
-                await updateDoc(doc(db, "users", uid), { status: 'approved' });
-                showTrainerToast(`Aluno(a) ${name} aprovado(a)! O acesso foi liberado.`);
-            } catch (err) {
-                alert('Erro ao aprovar aluno: ' + err.message);
-            }
-        };
+      currentBuilderWorkouts[selectedBuilderSplit] = { title, exercises };
+      await setDoc(doc(db, "workouts", uid), {
+        uid,
+        splits: currentBuilderWorkouts,
+        updatedAt: new Date().toISOString()
+      });
 
-        window.rejectStudent = async function(uid) {
-            if (!confirm('Tem certeza que deseja recusar/remover este aluno?')) return;
-            try {
-                await updateDoc(doc(db, "users", uid), { status: 'rejected' });
-                showTrainerToast('Cadastro recusado/removido.');
-            } catch (err) {
-                alert('Erro ao remover aluno: ' + err.message);
-            }
-        };
+      const fb = document.getElementById("builderFeedback");
+      fb.textContent = `${selectedBuilderSplit} salvo com sucesso! O aluno já pode visualizar no app.`;
+      fb.className = "alert alert-success";
+      fb.classList.remove("hidden");
+      setTimeout(() => fb.classList.add("hidden"), 4000);
+    };
 
-        window.copyAppLink = function() {
-            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-            navigator.clipboard.writeText(cleanUrl).then(() => {
-                showTrainerToast('Link do aplicativo copiado! Pode enviar para seus alunos.');
-            }).catch(() => {
-                prompt('Copie o link abaixo:', cleanUrl);
-            });
-        };
+    // ================= STUDENT LOGIC =================
+    function initStudentView() {
+      document.getElementById("headerSubtitle").textContent = "Aluno(a): " + currentUserData.name;
+      document.getElementById("studentNav").classList.remove("hidden");
+      document.getElementById("adminNav").classList.add("hidden");
 
-        // MODAL DE TREINOS
-        window.openWorkoutModal = function(uid) {
-            const student = allStudentsCache.find(s => s.uid === uid);
-            if (!student) return;
-            document.getElementById('modal-student-uid').value = student.uid;
-            document.getElementById('modal-student-title').textContent = `Treinos: ${student.name}`;
-            renderModalWorkouts(student);
-            document.getElementById('workout-modal').classList.remove('hidden');
-        };
+      if (currentUserData.status !== "approved") {
+        document.getElementById("pendingName").textContent = currentUserData.name;
+        document.getElementById("pendingSection").classList.remove("hidden");
+        document.getElementById("studentNav").classList.add("hidden");
+        return;
+      }
 
-        window.closeWorkoutModal = function() {
-            document.getElementById('workout-modal').classList.add('hidden');
-            document.getElementById('modal-student-uid').value = '';
-        };
+      document.getElementById("studentWelcomeName").textContent = currentUserData.name;
+      document.getElementById("studentGoalText").textContent = currentUserData.goal || "Não informado";
+      document.getElementById("studentModalityBadge").textContent = currentUserData.modality || "Consultoria";
 
-        function renderModalWorkouts(student) {
-            const container = document.getElementById('modal-existing-workouts');
-            if (!student.workouts || student.workouts.length === 0) {
-                container.innerHTML = `<p style="font-size: 0.85rem; color: var(--text-muted);">Nenhum treino prescrito ainda.</p>`;
-                return;
-            }
-            container.innerHTML = student.workouts.map((w, idx) => `
-                <div class="list-item">
-                    <div class="flex items-center justify-between mb-1">
-                        <strong style="color: var(--primary);">${w.title}</strong>
-                        <button onclick="deleteWorkout('${student.uid}', ${idx})" class="btn btn-danger btn-sm" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Apagar</button>
-                    </div>
-                    <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.85rem; color: var(--text-main);">${w.exercises}</pre>
-                </div>
-            `).join('');
-        }
+      showStudentSection("workout");
 
-        document.getElementById('add-workout-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('btn-save-workout');
-            btn.disabled = true;
-            btn.textContent = 'Salvando...';
+      // Realtime listener for workouts
+      onSnapshot(doc(db, "workouts", currentUser.uid), (snap) => {
+        currentStudentWorkouts = snap.exists() ? (snap.data().splits || {}) : {};
+        renderStudentWorkoutView();
+      });
 
-            const uid = document.getElementById('modal-student-uid').value;
-            const title = document.getElementById('workout-title').value.trim();
-            const exercises = document.getElementById('workout-exercises').value.trim();
+      // Realtime listener for metrics
+      onSnapshot(collection(db, "users", currentUser.uid, "metrics"), (snap) => {
+        const items = [];
+        snap.forEach(d => items.push(d.data()));
+        items.sort((a, b) => new Date(b.date) - new Date(a.date));
+        renderMetricsHistory(items);
+      });
+    }
 
-            try {
-                const student = allStudentsCache.find(s => s.uid === uid);
-                const updatedWorkouts = [...(student.workouts || []), { title, exercises }];
-                await updateDoc(doc(db, "users", uid), { workouts: updatedWorkouts });
-                document.getElementById('add-workout-form').reset();
-            } catch (err) {
-                alert('Erro ao salvar treino: ' + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Salvar Treino na Nuvem';
-            }
-        });
+    window.showStudentSection = (sec) => {
+      ["pendingSection", "adminDashSection", "adminBuilderSection", "studentWorkoutSection", "studentProgressSection", "profileSection"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      ["navStudentWorkout", "navStudentProgress", "navStudentProfile"].forEach(id => {
+        document.getElementById(id).classList.remove("active");
+      });
 
-        window.deleteWorkout = async function(uid, index) {
-            try {
-                const student = allStudentsCache.find(s => s.uid === uid);
-                const updatedWorkouts = [...(student.workouts || [])];
-                updatedWorkouts.splice(index, 1);
-                await updateDoc(doc(db, "users", uid), { workouts: updatedWorkouts });
-            } catch (err) {
-                alert('Erro ao apagar treino: ' + err.message);
-            }
-        };
+      if (sec === "workout") {
+        document.getElementById("studentWorkoutSection").classList.remove("hidden");
+        document.getElementById("navStudentWorkout").classList.add("active");
+      } else if (sec === "progress") {
+        document.getElementById("studentProgressSection").classList.remove("hidden");
+        document.getElementById("navStudentProgress").classList.add("active");
+      } else if (sec === "profile") {
+        document.getElementById("profileSection").classList.remove("hidden");
+        document.getElementById("navStudentProfile").classList.add("active");
+      }
+    };
 
-        // VISÃO DO ALUNO APROVADO
-        function renderStudentView(student) {
-            document.getElementById('student-dashboard').classList.remove('hidden');
-            document.getElementById('student-nav-info').textContent = `Aluno(a): ${student.name}`;
-            document.getElementById('student-welcome').textContent = `Olá, ${student.name}!`;
-            document.getElementById('student-goal-display').textContent = `Objetivo: ${student.goal || 'Não especificado'}`;
+    function renderStudentWorkoutView() {
+      const availableSplits = Object.keys(currentStudentWorkouts).filter(k => (currentStudentWorkouts[k].exercises || []).length > 0);
+      const tabsEl = document.getElementById("studentSplitTabs");
+      const headerEl = document.getElementById("studentSplitHeader");
+      const listEl = document.getElementById("studentExercisesList");
 
-            const badge = document.getElementById('student-modality-badge');
-            badge.textContent = student.modality;
-            badge.className = `badge ${student.modality === 'Personal Presencial' ? 'badge-presencial' : 'badge-consultoria'}`;
+      if (availableSplits.length === 0) {
+        tabsEl.innerHTML = "";
+        headerEl.innerHTML = "";
+        listEl.innerHTML = `
+          <div class="alert alert-warning">
+            Seu cadastro foi aprovado! A treinadora está montando sua planilha de treinos. Assim que ela salvar, seus exercícios aparecerão aqui automaticamente.
+          </div>
+        `;
+        return;
+      }
 
-            const container = document.getElementById('student-workouts-container');
-            if (!student.workouts || student.workouts.length === 0) {
-                container.innerHTML = `
-                    <div class="alert alert-warning">
-                        Seu cadastro foi aprovado! A treinadora está montando sua planilha de treinos. Assim que ela salvar, seus exercícios aparecerão aqui automaticamente.
-                    </div>
-                `;
-            } else {
-                container.innerHTML = student.workouts.map(w => `
-                    <div class="list-item">
-                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">${w.title}</h4>
-                        <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.92rem; line-height: 1.5; color: var(--text-main);">${w.exercises}</pre>
-                    </div>
-                `).join('');
-            }
-        }
-    </script>
+      if (!availableSplits.includes(selectedStudentSplit)) {
+        selectedStudentSplit = availableSplits[0];
+      }
+
+      tabsEl.innerHTML = availableSplits.map(sp => `
+        <button class="split-btn ${sp === selectedStudentSplit ? "active" : ""}" onclick="selectStudentSplit('${sp}')">${sp}</button>
+      `).join("");
+
+      const data = currentStudentWorkouts[selectedStudentSplit];
+      headerEl.innerHTML = data.title ? `<p style="color: var(--gold); font-weight: 700;">Foco: ${data.title}</p>` : "";
+
+      listEl.innerHTML = data.exercises.map((ex, idx) => `
+        <div class="workout-card">
+          <input type="checkbox" class="workout-check" id="chk_${idx}" />
+          <label for="chk_${idx}" class="workout-details" style="cursor:pointer;">
+            <h4>${idx + 1}. ${ex.name}</h4>
+            <div class="workout-meta">
+              <span>Séries: ${ex.sets}</span>
+              <span>Repetições: ${ex.reps}</span>
+              <span>Descanso: ${ex.rest}</span>
+            </div>
+            ${ex.obs ? `<div class="workout-obs">Obs: ${ex.obs}</div>` : ""}
+          </label>
+        </div>
+      `).join("");
+    }
+
+    window.selectStudentSplit = (sp) => {
+      selectedStudentSplit = sp;
+      renderStudentWorkoutView();
+    };
+
+    window.saveStudentMetric = async (e) => {
+      e.preventDefault();
+      const weight = document.getElementById("metricWeight").value;
+      const waist = document.getElementById("metricWaist").value;
+      const hip = document.getElementById("metricHip").value;
+
+      await addDoc(collection(db, "users", currentUser.uid, "metrics"), {
+        weight,
+        waist,
+        hip,
+        date: new Date().toISOString()
+      });
+      e.target.reset();
+    };
+
+    function renderMetricsHistory(items) {
+      const el = document.getElementById("metricsHistoryList");
+      if (items.length === 0) {
+        el.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Nenhum registro salvo ainda.</p>`;
+        return;
+      }
+      el.innerHTML = items.map(m => {
+        const dt = new Date(m.date).toLocaleDateString("pt-BR");
+        return `
+          <div class="list-item">
+            <div class="list-info">
+              <h4>Data: ${dt} — Peso: ${m.weight} kg</h4>
+              <p>${m.waist ? `Cintura: ${m.waist} cm • ` : ""}${m.hip ? `Quadril: ${m.hip} cm` : ""}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ================= PROFILE & PASSWORD =================
+    window.updateProfileInfo = async () => {
+      const name = document.getElementById("profName").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      const goal = document.getElementById("profGoal").value.trim();
+      const alertEl = document.getElementById("profileInfoAlert");
+
+      if (!name) return;
+      const updates = { name };
+      if (currentUserData.role !== "admin") {
+        updates.phone = phone;
+        updates.goal = goal;
+      }
+
+      await updateDoc(doc(db, "users", currentUser.uid), updates);
+      currentUserData = { ...currentUserData, ...updates };
+      document.getElementById("headerSubtitle").textContent =
+        (currentUserData.role === "admin" ? "Treinadora Administradora: " : "Aluno(a): ") + name;
+
+      alertEl.textContent = "Dados atualizados com sucesso!";
+      alertEl.className = "alert alert-success";
+      alertEl.classList.remove("hidden");
+      setTimeout(() => alertEl.classList.add("hidden"), 3500);
+    };
+
+    window.changeUserPassword = async (e) => {
+      e.preventDefault();
+      const currentPwd = document.getElementById("currentPwd").value;
+      const newPwd = document.getElementById("newPwd").value;
+      const confirmNewPwd = document.getElementById("confirmNewPwd").value;
+      const alertEl = document.getElementById("pwdAlert");
+
+      if (newPwd !== confirmNewPwd) {
+        alertEl.textContent = "A nova senha e a confirmação não coincidem.";
+        alertEl.className = "alert alert-error";
+        alertEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const credential = EmailAuthProvider.credential(currentUser.email, currentPwd);
+        await reauthenticateWithCredential(currentUser, credential);
+        await updatePassword(currentUser, newPwd);
+
+        alertEl.textContent = "Senha alterada com sucesso!";
+        alertEl.className = "alert alert-success";
+        alertEl.classList.remove("hidden");
+        e.target.reset();
+      } catch (err) {
+        alertEl.textContent = "Senha atual incorreta ou erro ao atualizar: " + err.message;
+        alertEl.className = "alert alert-error";
+        alertEl.classList.remove("hidden");
+      }
+    };
+  </script>
 </body>
 </html>
